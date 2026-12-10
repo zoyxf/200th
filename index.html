@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070508">
+<title>200 Days of Us ♥</title>
+<style>
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#070508; --bg2:#0d0710; --ink:#eef0ff; --mut:#9aa0c7;
+  --wine:#e1435a; --sky:#5ea3ff; --ice:#cfe4ff; --maroon:#7a0c1e;
+  --glass:rgba(255,255,255,.055); --line:rgba(255,255,255,.12);
+  --glow:0 0 24px rgba(225,67,90,.4);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  overflow-x:hidden; line-height:1.6; min-height:100vh;
+}
+body.locked{overflow:hidden}
+::selection{background:rgba(225,67,90,.4)}
+img{max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.muted{color:var(--mut);font-size:.9rem}
+.small{font-size:.85rem}
+
+/* ================= BACKDROP ================= */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-3;display:block}
+.nebula{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:-2;pointer-events:none}
+.n1{width:55vw;height:55vw;background:radial-gradient(circle,rgba(94,163,255,.28),transparent 70%);top:-15vw;left:-12vw;animation:drift 26s ease-in-out infinite alternate}
+.n2{width:45vw;height:45vw;background:radial-gradient(circle,rgba(225,67,90,.22),transparent 70%);bottom:-10vw;right:-10vw;animation:drift 32s ease-in-out infinite alternate-reverse}
+.n3{width:35vw;height:35vw;background:radial-gradient(circle,rgba(94,163,255,.14),transparent 70%);top:40%;left:55%;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.15)}}
+#scrollBar{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--wine),var(--sky),var(--sky));box-shadow:0 0 12px rgba(225,67,90,.8)}
+
+/* ================= INTRO ================= */
+#intro{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 40%,#14070e 0%,#070508 70%);
+  transition:opacity .9s ease,visibility .9s;
+}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-inner{text-align:center;padding:24px;max-width:560px;animation:riseIn 1.2s ease both}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.intro-constellation{width:190px;margin:0 auto 18px;display:block}
+.intro-constellation circle{animation:twinkle 2.4s ease-in-out infinite}
+.intro-constellation circle:nth-child(odd){animation-delay:1.1s}
+.const-heart{animation:beat 1.6s ease-in-out infinite;transform-origin:100px 66px}
+@keyframes twinkle{50%{opacity:.25}}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(.97)}}
+.intro-date{letter-spacing:.42em;font-size:.72rem;color:var(--sky);margin-bottom:14px}
+.intro-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,6vw,3rem);line-height:1.25;margin-bottom:12px}
+.intro-sub{color:var(--mut);margin-bottom:30px;font-size:.98rem}
+.intro-hint{margin-top:18px;color:#5b608c;font-size:.78rem;letter-spacing:.12em}
+
+/* ================= BUTTONS ================= */
+.btn-glow{
+  background:linear-gradient(135deg,#e1435a,#5ea3ff);color:#fff;font-weight:600;
+  padding:14px 30px;border-radius:999px;letter-spacing:.03em;font-size:1rem;
+  box-shadow:0 6px 30px rgba(94,163,255,.45);transition:.3s;
+}
+.btn-glow:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 38px rgba(225,67,90,.6)}
+.btn-soft{
+  background:var(--glass);border:1px solid var(--line);color:var(--ink);
+  padding:11px 20px;border-radius:999px;transition:.25s;backdrop-filter:blur(8px);font-size:.93rem;
+}
+.btn-soft:hover{border-color:var(--wine);color:var(--wine);transform:translateY(-2px)}
+.btn-soft.small,.btn-glow.small{padding:8px 16px;font-size:.85rem}
+.btn-ghost{background:none;border:1px dashed rgba(255,255,255,.25);color:var(--mut);padding:10px 20px;border-radius:999px;transition:.25s;font-size:.88rem}
+.btn-ghost:hover{color:var(--ice);border-color:var(--ice)}
+
+/* ================= DOCK NAV ================= */
+#dock{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:110;
+  display:flex;gap:2px;padding:7px;border-radius:999px;max-width:96vw;overflow-x:auto;
+  background:rgba(10,11,28,.78);border:1px solid var(--line);backdrop-filter:blur(16px);
+  box-shadow:0 12px 40px rgba(0,0,0,.55);scrollbar-width:none;
+}
+#dock::-webkit-scrollbar{display:none}
+#dock a{
+  display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);
+  padding:7px 11px;border-radius:999px;transition:.25s;min-width:56px;
+}
+#dock a span{font-size:1.05rem;line-height:1.1;filter:grayscale(.5);opacity:.8}
+#dock a i{font-style:normal;font-size:.6rem;letter-spacing:.04em}
+#dock a:hover,#dock a.active{background:rgba(225,67,90,.16);color:#fff}
+#dock a.active span{filter:none;opacity:1;transform:scale(1.12)}
+
+/* ================= SECTIONS ================= */
+.sec{max-width:1040px;margin:0 auto;padding:96px 22px 40px;position:relative}
+.eyebrow{letter-spacing:.34em;font-size:.68rem;color:var(--sky);text-align:center;margin-bottom:10px}
+.sec-title{font-family:var(--serif);font-weight:400;text-align:center;font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:10px}
+.sec-sub{text-align:center;color:var(--mut);max-width:560px;margin:0 auto 40px}
+.sub-title{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin:46px 0 18px;text-align:center}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* ================= HERO ================= */
+.hero{text-align:center;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:70px}
+.eyebrow{}
+.hero-names{
+  font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,5.5vw,3.3rem);
+  line-height:1.25;margin:8px 0 14px;
+  background:linear-gradient(120deg,#fff 15%,#f0a3ae 50%,#8ec1ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.heartpulse{font-style:normal;color:var(--wine);-webkit-text-fill-color:var(--wine);display:inline-block;animation:beat 1.7s ease-in-out infinite;margin:0 .18em;font-size:.72em;vertical-align:middle}
+.hero-tag{color:var(--mut);font-size:1.05rem;max-width:480px;margin:0 auto 26px}
+.hero-chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.chip{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:.9rem;backdrop-filter:blur(8px)}
+.chip b{color:var(--ice);font-size:1.05rem}
+.chip small{color:var(--mut)}
+.daily-card{
+  background:linear-gradient(160deg,rgba(225,67,90,.12),rgba(94,163,255,.1));
+  border:1px solid rgba(225,67,90,.3);border-radius:20px;padding:18px 26px;max-width:520px;margin:0 auto 26px;
+}
+.daily-label{font-size:.72rem;letter-spacing:.24em;color:var(--wine)}
+.daily-card p{font-family:var(--serif);font-style:italic;font-size:1.06rem;margin-top:6px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* ================= COUNTER ================= */
+.big-day{text-align:center;margin-bottom:30px}
+.big-num{
+  font-family:var(--serif);font-size:clamp(4.6rem,17vw,8.5rem);line-height:1;
+  background:linear-gradient(180deg,#fff,#e1435a 75%,#5ea3ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(225,67,90,.3);
+}
+.big-label{letter-spacing:.4em;font-size:.78rem;color:var(--mut);text-transform:uppercase;margin-top:6px}
+.big-sub{color:#6b709c;font-size:.85rem;margin-top:4px}
+.clock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:34px}
+.clock-box{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 6px;text-align:center;backdrop-filter:blur(8px)}
+.clock-box b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--sky);font-weight:400}
+.clock-box small{color:var(--mut);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.progress-wrap{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:26px;backdrop-filter:blur(8px)}
+.progress-head,.progress-foot{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut)}
+.progress-head b{color:var(--wine)}
+.progress-track{height:12px;background:rgba(255,255,255,.08);border-radius:99px;margin:12px 0 8px;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--wine),var(--sky),var(--sky));box-shadow:0 0 16px rgba(225,67,90,.7);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.countdown-card{
+  text-align:center;background:linear-gradient(160deg,rgba(207,228,255,.1),rgba(225,67,90,.08));
+  border:1px solid rgba(207,228,255,.3);border-radius:22px;padding:26px 22px;margin-bottom:26px;
+}
+.cd-label{color:var(--ice);letter-spacing:.2em;font-size:.76rem;margin-bottom:14px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px;margin:0 auto 12px}
+.cd-grid div{background:rgba(0,0,0,.3);border-radius:14px;padding:14px 4px}
+.cd-grid b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:400;color:#fff}
+.cd-grid small{color:var(--mut);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.cd-note{color:var(--mut);font-size:.86rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;backdrop-filter:blur(8px)}
+.stat b{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:400;color:var(--sky)}
+.stat small{color:var(--mut);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* ================= OPENING DUA ================= */
+#dua{
+  position:fixed;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 35%,#1a0b13 0%,#070508 70%);
+  opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;
+  padding:22px;overflow-y:auto;
+}
+#dua.show{opacity:1;visibility:visible}
+.dua-card{
+  max-width:640px;text-align:center;animation:riseIn 1.1s ease both;
+  border:1px solid rgba(225,67,90,.35);border-radius:26px;padding:38px 30px 30px;
+  background:linear-gradient(170deg,rgba(122,12,30,.22),rgba(29,78,216,.14));
+  box-shadow:0 0 60px rgba(225,67,90,.18),inset 0 0 40px rgba(0,0,0,.4);
+  backdrop-filter:blur(10px);
+}
+.dua-bism{
+  font-family:"Arabic Typesetting","Traditional Arabic","Scheherazade New","Noto Naskh Arabic",serif;
+  font-size:clamp(1.5rem,4.5vw,2.1rem);color:#f0d9c8;line-height:1.9;
+  text-shadow:0 0 22px rgba(225,67,90,.5);margin-bottom:4px;
+}
+.dua-bism-trans{color:#9aa0c7;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}
+.dua-label{color:#8ec1ff;font-size:.7rem;letter-spacing:.34em;margin-bottom:18px}
+.dua-arabic{
+  font-family:"Arabic Typesetting","Traditional Arabic","Scheherazade New","Noto Naskh Arabic",serif;
+  font-size:clamp(1.35rem,4.2vw,2rem);color:#fff;line-height:2.15;margin-bottom:14px;
+  text-shadow:0 0 26px rgba(94,163,255,.55);
+}
+.dua-trans{color:#e2b6c0;font-style:italic;font-size:.95rem;line-height:1.8;margin-bottom:16px}
+.dua-mean{
+  font-family:var(--serif);font-size:1.08rem;color:#f5ead9;line-height:1.8;
+  border-top:1px dashed rgba(255,255,255,.2);border-bottom:1px dashed rgba(255,255,255,.2);
+  padding:16px 6px;margin-bottom:12px;
+}
+.dua-src{color:#8ec1ff;font-size:.8rem;letter-spacing:.16em;margin-bottom:6px}
+.dua-join{color:#e2b6c0;font-family:var(--serif);font-style:italic;font-size:.95rem;margin:12px 0 20px}
+@keyframes duaGlow{0%,100%{box-shadow:0 6px 30px rgba(94,163,255,.4)}50%{box-shadow:0 6px 48px rgba(225,67,90,.8)}}
+#duaAmeen{animation:duaGlow 2s ease-in-out infinite}
+.dua-note{color:#5b608c;font-size:.74rem;letter-spacing:.1em;margin-top:14px}
+
+/* ================= DISTANCE ================= */
+.dist-stage{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  max-width:860px;margin:0 auto 30px;flex-wrap:wrap;
+}
+.dist-pin{
+  background:var(--glass);border:1px solid var(--line);border-radius:20px;
+  padding:22px 26px;text-align:center;min-width:180px;backdrop-filter:blur(8px);transition:.3s;
+}
+.dist-pin:hover{transform:translateY(-5px);border-color:var(--sky);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.dist-pin.her:hover{border-color:var(--wine);box-shadow:0 14px 34px rgba(225,67,90,.3)}
+.pin-flag{font-size:2.2rem;display:block;margin-bottom:8px}
+.dist-pin b{font-family:var(--serif);font-weight:400;font-size:1.2rem;display:block}
+.dist-pin small{color:var(--mut);font-size:.78rem}
+.dist-line{flex:1;min-width:240px;max-width:420px;text-align:center}
+.dist-line svg{width:100%;height:auto;display:block}
+.dist-arc{stroke:var(--wine);stroke-width:2.5;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.dot-a{fill:var(--sky);filter:drop-shadow(0 0 6px var(--sky))}
+.dot-b{fill:var(--wine);filter:drop-shadow(0 0 6px var(--wine))}
+.plane{font-size:26px;text-anchor:middle}
+.dist-km{display:inline-block;margin-top:2px;color:var(--ice);font-size:.86rem;letter-spacing:.14em}
+.dist-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:760px;margin:0 auto 26px}
+.dist-quote{
+  text-align:center;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#f0a3ae;
+  max-width:560px;margin:0 auto;
+}
+
+
+.hheart{
+  position:absolute;width:22px;height:22px;font-size:.1px;color:transparent;user-select:none;
+  opacity:.001;cursor:pointer;transition:.3s;z-index:5;
+}
+.hheart::after{content:"♥";font-size:15px;color:rgba(225,67,90,.32);position:absolute;inset:0;line-height:22px;text-align:center}
+.hheart:hover::after{color:var(--wine);text-shadow:0 0 12px var(--wine);transform:scale(1.4)}
+.hheart.found::after{color:var(--ice);text-shadow:0 0 14px var(--ice);animation:beat 1s ease-in-out 3}
+#home .hheart{top:18%;right:7%}
+#story .hheart{top:12%;left:4%}
+#words .hheart{bottom:16%;right:5%}
+#letters .hheart{top:20%;left:6%}
+#reasons .hheart{bottom:12%;left:8%}
+#future .hheart{top:14%;right:6%}
+#finale .hheart{top:10%;left:10%}
+
+/* ================= TOAST ================= */
+#toast{
+  position:fixed;top:26px;left:50%;transform:translate(-50%,-80px);z-index:300;
+  background:rgba(15,16,40,.95);border:1px solid rgba(225,67,90,.5);color:#fff;
+  padding:13px 26px;border-radius:999px;font-size:.92rem;box-shadow:var(--glow);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;max-width:88vw;text-align:center;
+}
+#toast.show{transform:translate(-50%,0)}
+/* ================= TIMELINE ================= */
+.timeline{position:relative;max-width:760px;margin:0 auto;padding:10px 0 30px}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--wine),var(--sky),transparent);opacity:.5}
+.tl-item{position:relative;width:50%;padding:0 34px 44px;}
+.tl-item:nth-child(odd){left:0;text-align:right}
+.tl-item:nth-child(even){left:50%;text-align:left}
+.tl-dot{
+  position:absolute;top:6px;width:15px;height:15px;border-radius:50%;
+  background:var(--wine);box-shadow:0 0 16px var(--wine);border:3px solid #0d0710;
+}
+.tl-item:nth-child(odd) .tl-dot{right:-8px}
+.tl-item:nth-child(even) .tl-dot{left:-8px}
+.tl-card{
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
+  backdrop-filter:blur(10px);transition:.35s;display:inline-block;max-width:100%;
+}
+.tl-card:hover{border-color:rgba(225,67,90,.55);transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.tl-date{font-size:.7rem;letter-spacing:.22em;color:var(--ice);text-transform:uppercase}
+.tl-title{font-family:var(--serif);font-size:1.16rem;margin:5px 0 7px}
+.tl-text{color:var(--mut);font-size:.9rem}
+.tl-emoji{font-size:1.5rem;margin-bottom:6px;display:block}
+
+/* ================= WORDS OF US ================= */
+/* words masonry */
+.words-grid{columns:3;column-gap:18px;max-width:960px;margin:0 auto 10px}
+@media(max-width:900px){.words-grid{columns:2}}
+.quote-card{
+  break-inside:avoid;margin-bottom:18px;position:relative;
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;
+  padding:24px 20px 16px;transition:.35s;backdrop-filter:blur(8px);overflow:hidden;
+}
+.quote-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--wine),var(--sky));opacity:.75;
+}
+.quote-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.quote-card .q-mark{
+  font-family:var(--serif);font-size:2.6rem;line-height:.6;display:block;margin-bottom:10px;
+}
+.quote-card.him .q-mark{color:var(--sky);text-shadow:0 0 18px rgba(94,163,255,.5)}
+.quote-card.her .q-mark{color:var(--wine);text-shadow:0 0 18px rgba(225,67,90,.5)}
+.quote-card p.w-text{font-family:var(--serif);font-style:italic;font-size:1.02rem;line-height:1.65}
+.quote-card .q-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.q-speaker{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.quote-card.him .q-speaker{color:var(--sky)}
+.quote-card.her .q-speaker{color:#f0a3ae}
+.q-ctx{color:var(--mut);font-size:.76rem;font-style:italic;text-align:right}
+.quote-card .q-emoji{position:absolute;top:14px;right:16px;font-size:1.1rem;opacity:.85}
+
+/* who-said-it game */
+.whosaid{max-width:640px;margin:54px auto 0}
+.ws-card{
+  background:linear-gradient(170deg,rgba(122,12,30,.18),rgba(29,78,216,.14));
+  border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:30px 26px;text-align:center;
+  backdrop-filter:blur(10px);box-shadow:0 22px 50px rgba(0,0,0,.4);
+}
+.ws-progress{color:var(--mut);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.ws-progress b{color:var(--ice);font-size:.95rem}
+.ws-card blockquote{
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,3vw,1.45rem);line-height:1.65;
+  color:#fff;margin:0 auto 22px;min-height:86px;display:flex;align-items:center;justify-content:center;
+  text-shadow:0 0 30px rgba(225,67,90,.25);
+}
+.ws-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ws-btn{padding:14px 26px;font-size:.98rem;min-width:170px}
+.ws-btn .ws-ic{margin-right:6px}
+.ws-btn.correct{border-color:#34d399;background:rgba(52,211,153,.18);color:#fff;box-shadow:0 0 18px rgba(52,211,153,.4)}
+.ws-btn.wrong{border-color:#f87171;background:rgba(248,113,113,.16);color:#fff}
+.ws-btn:disabled{opacity:.55;cursor:default;transform:none}
+.ws-verdict{min-height:44px;margin-top:16px;font-family:var(--serif);font-style:italic;color:#f0a3ae;font-size:.98rem}
+.ws-verdict b{color:var(--ice);font-style:normal}
+@media(max-width:760px){.words-grid{columns:1}.ws-btn{min-width:130px}}
+
+/* ================= LETTERS ================= */
+.envelope-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.envelope{
+  background:linear-gradient(155deg,rgba(94,163,255,.14),rgba(225,67,90,.09));
+  border:1px solid rgba(94,163,255,.35);border-radius:18px;padding:22px 20px;cursor:pointer;
+  transition:.35s;position:relative;overflow:hidden;text-align:left;
+}
+.envelope::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:46%;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),transparent);
+  clip-path:polygon(0 0,100% 0,50% 100%);opacity:.7;
+}
+.envelope:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--wine);box-shadow:0 18px 44px rgba(225,67,90,.28)}
+.env-emoji{font-size:1.9rem;position:relative;z-index:1}
+.env-title{font-family:var(--serif);font-size:1.1rem;margin:10px 0 6px;position:relative;z-index:1}
+.env-sub{color:var(--mut);font-size:.82rem;position:relative;z-index:1}
+.env-seal{
+  position:absolute;bottom:14px;right:16px;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fb7185,#be123c);color:#fff;font-size:.8rem;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(190,18,60,.5);z-index:1;
+}
+.envelope.opened .env-seal{background:radial-gradient(circle at 35% 30%,#cfe4ff,#b45309)}
+
+/* ================= REASONS ================= */
+.reason-stage{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:center;max-width:820px;margin:0 auto 34px}
+.jar{position:relative;width:230px;margin:0 auto;cursor:pointer;transition:.3s}
+.jar:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.jar-lid{height:26px;background:linear-gradient(180deg,#c9a227,#8a6d1d);border-radius:10px 10px 4px 4px;margin:0 14px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.jar-glass{
+  height:270px;border-radius:14px 14px 30px 30px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(94,163,255,.12));
+  border:2px solid rgba(255,255,255,.28);box-shadow:inset 0 0 30px rgba(255,255,255,.08),0 20px 44px rgba(0,0,0,.4);
+}
+.jar-glass::after{content:"";position:absolute;top:8%;left:10%;width:14%;height:60%;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent);border-radius:99px;transform:rotate(8deg)}
+.jar-notes{position:absolute;bottom:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;padding:10px;gap:4px}
+.jar-note{
+  width:26px;height:16px;border-radius:4px;background:linear-gradient(135deg,#f0a3ae,#8ec1ff);
+  animation:dropIn .5s ease both;box-shadow:0 2px 6px rgba(0,0,0,.35);transform:rotate(var(--r,0deg));
+}
+@keyframes dropIn{from{opacity:0;transform:translateY(-190px) rotate(0)}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+.jar-label{
+  position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);text-align:center;
+  background:rgba(255,251,235,.92);color:#5b4a12;padding:8px 16px;border-radius:6px;font-size:.66rem;
+  letter-spacing:.2em;box-shadow:0 4px 10px rgba(0,0,0,.3);z-index:2;
+}
+.jar-label b{font-size:.9rem;letter-spacing:.06em}
+.reason-side{text-align:center}
+.reason-card{
+  background:linear-gradient(160deg,rgba(207,228,255,.12),rgba(225,67,90,.1));
+  border:1px solid rgba(207,228,255,.35);border-radius:18px;padding:26px 24px;margin:20px 0;min-height:130px;
+  display:flex;align-items:center;justify-content:center;
+}
+.reason-card p{font-family:var(--serif);font-size:1.14rem;font-style:italic;line-height:1.55;animation:riseIn .5s ease}
+.reason-card .r-num{display:block;font-family:var(--sans);font-style:normal;font-size:.68rem;letter-spacing:.26em;color:var(--ice);margin-bottom:8px}
+.reason-list{list-style:none;columns:2;column-gap:26px;max-width:860px;margin:0 auto;display:none}
+.reason-list.show{display:block}
+.reason-list li{
+  break-inside:avoid;background:var(--glass);border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px;margin-bottom:10px;font-size:.88rem;color:var(--mut);
+}
+.reason-list li b{color:var(--wine);font-weight:600;margin-right:6px}
+/* ================= GAMES ================= */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.tab{
+  background:var(--glass);border:1px solid var(--line);color:var(--mut);border-radius:999px;
+  padding:9px 17px;font-size:.86rem;transition:.25s;
+}
+.tab:hover{color:#fff;border-color:var(--sky)}
+.tab.active{background:linear-gradient(135deg,rgba(225,67,90,.3),rgba(94,163,255,.3));color:#fff;border-color:var(--wine);box-shadow:0 0 18px rgba(225,67,90,.3)}
+.game-panel{
+  display:none;background:var(--glass);border:1px solid var(--line);border-radius:24px;
+  padding:30px 26px;backdrop-filter:blur(10px);min-height:320px;animation:riseIn .45s ease;
+}
+.game-panel.active{display:block}
+.game-hint{color:var(--mut);text-align:center;font-size:.88rem;margin-bottom:18px}
+/* quiz */
+.q-progress{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.q-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--wine),var(--sky));transition:width .4s}
+.q-text{font-family:var(--serif);font-size:1.3rem;text-align:center;margin-bottom:20px}
+.q-opts{display:grid;gap:10px;max-width:520px;margin:0 auto}
+.q-opt{
+  background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:13px 18px;
+  text-align:left;transition:.25s;font-size:.95rem;
+}
+.q-opt:hover{border-color:var(--wine);background:rgba(225,67,90,.12);transform:translateX(4px)}
+.q-opt.correct{border-color:#34d399;background:rgba(52,211,153,.16)}
+.q-opt.wrong{border-color:#f87171;background:rgba(248,113,113,.14)}
+.q-result{text-align:center}
+.q-score{font-family:var(--serif);font-size:3rem;color:var(--ice);margin:10px 0}
+/* this or that */
+.tat-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.tat-side{
+  flex:1;min-width:130px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+  border-radius:16px;padding:18px 12px;text-align:center;transition:.25s;font-size:1rem;
+}
+.tat-side:hover{border-color:var(--sky);background:rgba(94,163,255,.1);transform:scale(1.03)}
+.tat-side.picked{border-color:var(--wine);background:rgba(225,67,90,.16);box-shadow:0 0 16px rgba(225,67,90,.3)}
+.tat-vs{font-family:var(--serif);color:var(--mut);font-style:italic}
+.tat-note{text-align:center;color:var(--mut);font-size:.84rem;min-height:22px;margin-top:6px}
+.tat-note b{color:var(--sky)}
+/* scratch */
+.scratch-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.scratch-card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(150deg,#312e81,#831843);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.scratch-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:6px}
+.scratch-msg b{font-family:var(--serif);font-size:1.05rem;font-weight:400}
+.scratch-msg span{font-size:1.7rem}
+.scratch-canvas{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.scratch-done .scratch-canvas{pointer-events:none;opacity:0;transition:opacity .8s}
+/* memory */
+.mem-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--mut);font-size:.88rem}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:0 auto}
+.mem-card{aspect-ratio:1;perspective:700px;cursor:pointer}
+.mem-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.mem-card.flip .mem-inner{transform:rotateY(180deg)}
+.mem-face{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.9rem;
+  border-radius:14px;backface-visibility:hidden;border:1px solid var(--line);
+}
+.mem-back{background:linear-gradient(150deg,#2a0e16,#0f1c3c);color:rgba(255,255,255,.5)}
+.mem-front{background:linear-gradient(150deg,rgba(225,67,90,.25),rgba(94,163,255,.25));transform:rotateY(180deg);border-color:var(--wine)}
+.mem-card.done .mem-front{border-color:#34d399;box-shadow:0 0 14px rgba(52,211,153,.4)}
+/* wheel */
+.wheel-wrap{text-align:center;position:relative}
+#wheelCanvas{max-width:100%;filter:drop-shadow(0 16px 34px rgba(0,0,0,.5));transition:transform .1s}
+.wheel-pointer{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);color:var(--ice);
+  font-size:1.6rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));z-index:2;animation:bob 1.4s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateX(-50%) translateY(5px)}}
+.wheel-result{font-family:var(--serif);font-size:1.2rem;color:var(--ice);margin-top:16px;min-height:32px}
+/* ttt */
+.ttt-score{text-align:center;color:var(--mut);margin-bottom:14px;font-size:.92rem}
+.ttt-board{display:grid;grid-template-columns:repeat(3,86px);grid-template-rows:repeat(3,86px);gap:8px;justify-content:center;margin-bottom:16px}
+.ttt-cell{
+  background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;
+  font-family:var(--serif);font-size:2.4rem;display:flex;align-items:center;justify-content:center;transition:.25s;
+}
+.ttt-cell:hover:empty{background:rgba(225,67,90,.14);border-color:var(--wine)}
+.ttt-cell.x{color:var(--wine)}
+.ttt-cell.o{color:var(--sky)}
+.ttt-cell.win{background:rgba(207,228,255,.2);border-color:var(--ice);box-shadow:0 0 16px rgba(207,228,255,.4)}
+#g-ttt{text-align:center}
+/* love calc */
+.calc-box{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.calc-box input{
+  width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;
+  padding:14px 18px;text-align:center;outline:none;transition:.25s;
+}
+.calc-box input:focus{border-color:var(--wine);box-shadow:0 0 16px rgba(225,67,90,.25)}
+.calc-heart{color:var(--wine);animation:beat 1.5s ease-in-out infinite;font-size:1.3rem}
+.calc-result{text-align:center;min-height:70px}
+.calc-pct{font-family:var(--serif);font-size:3.4rem;color:var(--ice);text-shadow:0 0 30px rgba(207,228,255,.5)}
+.calc-note{color:var(--mut);font-size:.9rem;margin-top:4px}
+
+/* ================= GARDEN ================= */
+.profile-card{
+  background:linear-gradient(160deg,rgba(94,163,255,.16),rgba(225,67,90,.1));
+  border:1px solid rgba(94,163,255,.4);border-radius:24px;padding:30px 28px;max-width:640px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.prof-item{background:rgba(0,0,0,.22);border-radius:14px;padding:13px 15px}
+.prof-item small{display:block;color:var(--ice);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+.prof-item b{font-family:var(--serif);font-weight:400;font-size:1.02rem}
+.bouquet{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.flower{
+  width:74px;height:120px;position:relative;cursor:pointer;transition:.3s;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.flower:hover{transform:translateY(-8px) rotate(-3deg)}
+.flower .bloom{font-size:2.6rem;position:absolute;top:0;filter:drop-shadow(0 6px 14px rgba(225,67,90,.5));transition:.3s}
+.flower:hover .bloom{transform:scale(1.15) rotate(8deg)}
+.flower .stem{width:3px;height:56px;background:linear-gradient(180deg,#34d399,#065f46);position:absolute;top:44px;border-radius:99px}
+.flower .leaf{position:absolute;top:70px;left:16px;width:16px;height:9px;background:#34d399;border-radius:0 100% 0 100%;transform:rotate(-20deg)}
+.flower-name{position:absolute;bottom:-24px;font-size:.6rem;color:var(--mut);white-space:nowrap;letter-spacing:.08em}
+.flower-msg{
+  max-width:520px;margin:44px auto 0;background:rgba(0,0,0,.35);border:1px dashed rgba(225,67,90,.5);
+  border-radius:16px;padding:18px 22px;text-align:center;font-family:var(--serif);font-style:italic;
+  min-height:64px;display:flex;align-items:center;justify-content:center;animation:riseIn .4s ease;
+}
+.adore-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.adore{
+  background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px 16px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.adore:hover{border-color:var(--wine);transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.adore span{font-size:1.6rem;display:block;margin-bottom:8px}
+.adore p{font-size:.9rem;color:var(--mut)}
+.adore b{color:#fff;font-weight:600;display:block;margin-bottom:3px;font-size:.95rem}
+
+/* ================= FUTURE ================= */
+.bucket{list-style:none;max-width:620px;margin:0 auto}
+.bucket li{
+  display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid var(--line);
+  border-radius:14px;padding:14px 18px;margin-bottom:10px;cursor:pointer;transition:.25s;user-select:none;
+}
+.bucket li:hover{border-color:var(--sky);transform:translateX(5px)}
+.bucket .tick{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;color:transparent;transition:.25s;
+}
+.bucket li.done .tick{background:linear-gradient(135deg,var(--wine),var(--sky));border-color:transparent;color:#fff}
+.bucket li.done span.txt{text-decoration:line-through;color:#5b608c}
+.places-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.place{
+  background:linear-gradient(160deg,var(--p1,#1e1b4b),var(--p2,#831843));border-radius:16px;padding:22px 16px;
+  text-align:center;border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden;
+}
+.place::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 25% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 20%,#fff,transparent);opacity:.7}
+.place:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,.45)}
+.place b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem;position:relative;z-index:1}
+.place small{color:rgba(255,255,255,.7);font-size:.76rem;position:relative;z-index:1}
+.place .emoji{font-size:1.7rem;display:block;margin-bottom:8px;position:relative;z-index:1}
+.wish-row{display:flex;gap:10px;max-width:560px;margin:0 auto 16px;flex-wrap:wrap}
+.wish-row input{
+  flex:1;min-width:200px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;
+  padding:13px 22px;outline:none;
+}
+.wish-row input:focus{border-color:var(--ice)}
+.wish-sky{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:50px;margin-bottom:10px}
+.wish-star{
+  background:rgba(207,228,255,.12);border:1px solid rgba(207,228,255,.45);color:#cfe4ff;
+  padding:8px 16px;border-radius:999px;font-size:.84rem;animation:dropIn .6s ease;cursor:default;
+}
+.wish-star:hover{box-shadow:0 0 16px rgba(207,228,255,.5);transform:translateY(-3px)}
+.capsule{max-width:620px;margin:0 auto;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px}
+.capsule textarea{
+  width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;resize:vertical;outline:none;margin:10px 0;font-family:var(--serif);font-style:italic;
+}
+.capsule textarea:focus{border-color:var(--sky)}
+.capsule-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.capsule-row label{color:var(--mut);font-size:.88rem}
+.capsule-row input[type=date]{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color-scheme:dark}
+.capsule-status{margin-top:14px;font-size:.9rem;color:var(--ice);text-align:center;min-height:24px}
+.capsule-status .locked-ic{font-size:1.6rem;display:block;margin-bottom:6px}
+
+/* ================= SECRETS ================= */
+.hearts-status{max-width:520px;margin:0 auto 36px;text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px}
+.hearts-status b{color:var(--wine);font-size:1.3rem}
+.hh-dots{display:flex;justify-content:center;gap:10px;margin:12px 0}
+.hh-dot{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(225,67,90,.5);display:flex;align-items:center;justify-content:center;color:transparent;font-size:.8rem;transition:.4s}
+.hh-dot.on{border-style:solid;border-color:var(--ice);color:var(--ice);background:rgba(207,228,255,.15);box-shadow:0 0 14px rgba(207,228,255,.5);animation:beat 1s ease-in-out 2}
+.door{max-width:560px;margin:0 auto 34px;text-align:center;background:linear-gradient(170deg,rgba(225,67,90,.16),rgba(225,67,90,.08));border:1px solid rgba(94,163,255,.4);border-radius:24px;padding:34px 26px}
+.door-visual{font-size:2.8rem;margin-bottom:8px;animation:beat 2.4s ease-in-out infinite}
+.door h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-bottom:8px}
+.door-row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.door-row input{
+  background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:12px 20px;
+  outline:none;text-align:center;min-width:210px;
+}
+.door-row input:focus{border-color:var(--sky);box-shadow:0 0 16px rgba(94,163,255,.3)}
+.door-content{margin-top:18px;text-align:left;font-family:var(--serif);font-style:italic;line-height:1.75;color:#e9d5ff;display:none}
+.door-content.show{display:block;animation:riseIn .7s ease}
+.door-content .dc-sign{display:block;text-align:right;margin-top:14px;color:var(--wine);font-style:normal}
+.legend{max-width:560px;margin:0 auto;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.legend h3{font-family:var(--serif);font-weight:400;margin-bottom:12px}
+.legend ul{list-style:none;color:var(--mut);font-size:.9rem}
+.legend li{margin-bottom:9px;padding-left:18px;position:relative}
+.legend li::before{content:"✦";position:absolute;left:0;color:var(--sky)}
+.legend b{color:var(--ice);letter-spacing:.08em}
+
+/* ================= FINALE ================= */
+#finale{text-align:center;position:relative;overflow:hidden;min-height:80vh}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s}
+#fireworks.on{opacity:1}
+.finale-title{font-size:clamp(2.6rem,9vw,4.6rem);background:linear-gradient(120deg,#fff,#f0a3ae,#cfe4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.finale-bism{
+  font-family:"Arabic Typesetting","Traditional Arabic","Scheherazade New","Noto Naskh Arabic",serif;
+  font-size:clamp(1.3rem,4vw,1.8rem);color:#f0d9c8;margin-bottom:8px;
+  text-shadow:0 0 20px rgba(225,67,90,.5);
+}
+.final-letter{
+  max-width:640px;margin:34px auto 0;background:linear-gradient(170deg,rgba(255,251,235,.97),rgba(255,241,245,.96));
+  color:#3f3a4a;border-radius:8px;padding:44px 40px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55);
+  font-family:var(--serif);font-size:1.03rem;line-height:1.9;display:none;position:relative;
+  transform:rotate(-.4deg);
+}
+.final-letter.show{display:block;animation:letterOpen .9s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes letterOpen{from{opacity:0;transform:rotate(-.4deg) scale(.86) translateY(30px)}to{opacity:1;transform:rotate(-.4deg) scale(1)}}
+.final-letter::before{content:"♥";position:absolute;top:14px;right:22px;color:rgba(225,67,90,.5);font-size:1.3rem}
+.final-letter p{margin-bottom:16px}
+.fl-dear{font-size:1.3rem;color:#be123c}
+.fl-sign{text-align:right;color:#be123c;margin-top:26px}
+.fl-day{text-align:center;letter-spacing:.2em;font-size:.8rem;color:#a16207;text-transform:uppercase;border-top:1px dashed #d4c5b8;padding-top:16px;margin-top:8px}
+
+/* ================= MODALS ================= */
+.modal{
+  position:fixed;inset:0;background:rgba(3,4,12,.82);z-index:150;display:none;
+  align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(8px);
+}
+.modal.open{display:flex;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{
+  background:linear-gradient(165deg,#12132e,#0d0710);border:1px solid rgba(94,163,255,.4);
+  border-radius:24px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;padding:36px 32px;
+  position:relative;box-shadow:0 40px 90px rgba(0,0,0,.7);animation:riseIn .45s ease;
+}
+.modal-x{
+  position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.08);color:var(--mut);font-size:1.3rem;transition:.25s;
+}
+.modal-x:hover{background:rgba(225,67,90,.3);color:#fff;transform:rotate(90deg)}
+.modal-emoji{font-size:2.4rem;margin-bottom:8px}
+.modal-card h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:16px}
+.letter-body{font-family:var(--serif);font-style:italic;line-height:1.9;color:#dfe2ff;font-size:1.02rem;white-space:pre-wrap}
+.mood-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.mood{
+  font-size:1.8rem;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;
+  padding:12px 14px;transition:.25s;
+}
+.mood:hover{transform:translateY(-5px) scale(1.1);border-color:var(--wine);box-shadow:0 8px 20px rgba(225,67,90,.3)}
+.mood-answer{text-align:center;font-family:var(--serif);font-style:italic;min-height:56px;color:#f0a3ae;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+
+/* ================= FOOTER ================= */
+footer{text-align:center;padding:60px 20px 120px;border-top:1px solid rgba(255,255,255,.07);margin-top:40px}
+footer p{font-family:var(--serif);color:var(--mut);font-size:.95rem}
+footer .muted{font-family:var(--sans);font-size:.76rem;margin-top:6px;letter-spacing:.1em}
+
+/* ================= HEART BURST FX ================= */
+.fx-heart{position:fixed;pointer-events:none;z-index:400;font-size:1.4rem;animation:flyUp 1.6s ease-out forwards}
+@keyframes flyUp{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--dx,0),-160px) scale(1.7) rotate(var(--dr,20deg))}}
+.kiss-mark{
+  position:fixed;pointer-events:none;z-index:400;color:#fb7185;font-size:2.6rem;
+  animation:kissPop 1.4s ease-out forwards;filter:drop-shadow(0 0 14px rgba(251,113,133,.8));
+}
+@keyframes kissPop{0%{opacity:0;transform:scale(.2) rotate(-14deg)}30%{opacity:1;transform:scale(1.25) rotate(-8deg)}100%{opacity:0;transform:scale(1.5) translateY(-40px) rotate(-8deg)}}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:760px){
+  .sec{padding:80px 16px 30px}
+  .clock-grid{grid-template-columns:repeat(2,1fr)}
+  .cd-grid{grid-template-columns:repeat(4,1fr)}
+  .timeline::before{left:18px}
+  .tl-item{width:100%;left:0!important;text-align:left!important;padding:0 0 34px 46px}
+  .tl-dot{left:11px!important;right:auto!important}
+  .reason-stage{grid-template-columns:1fr}
+  .reason-list{columns:1}
+  .mem-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+  .ttt-board{grid-template-columns:repeat(3,74px);grid-template-rows:repeat(3,74px)}
+  #dock a{min-width:50px;padding:6px 8px}
+  .final-letter{padding:32px 22px}
+  .hero-actions{flex-direction:column;align-items:center}
+}
+/* ================= PHONE-FIRST ================= */
+@media(max-width:760px){
+  .modal-card{padding:30px 18px}
+  .dua-card{padding:28px 16px}
+  .game-panel{padding:24px 14px}
+  .ws-card{padding:26px 16px}
+  .daily-card{padding:16px 18px}
+  .countdown-card{padding:22px 14px}
+  .cd-grid b{font-size:1.55rem}
+  .cd-grid div{padding:11px 2px}
+  .progress-wrap{padding:18px 16px}
+  .envelope{padding:18px 16px}
+  .quote-card{padding:20px 16px 14px}
+  .capsule{padding:18px 14px}
+  .door{padding:26px 16px}
+  .legend{padding:20px 18px}
+  .hearts-status{padding:18px 16px}
+  .final-letter{padding:28px 16px}
+  .whosaid{margin-top:40px}
+  .sec{padding:76px 14px 34px}
+}
+@media (pointer:coarse){
+  .tab,.btn-soft,.btn-glow,.btn-ghost,.mood,.ws-btn{min-height:44px}
+  .bucket li{min-height:52px}
+  #dock a{min-height:50px;min-width:58px}
+  .q-opt{padding:15px 18px}
+  .tat-side{padding:20px 12px}
+}
+/* ---- smoothness on phones: drop costly filters over the live starfield ---- */
+@media(max-width:760px){
+  .nebula{filter:blur(48px);opacity:.4}
+  *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .reveal{transform:translateY(16px)}
+}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+#dock{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ STARFIELD ============ -->
+<canvas id="stars"></canvas>
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+<div class="nebula n3"></div>
+<div id="scrollBar"></div>
+
+<!-- ============ INTRO / CINEMATIC OPENING ============ -->
+<div id="intro">
+  <div class="intro-inner">
+    <svg class="intro-constellation" viewBox="0 0 200 140" aria-hidden="true">
+      <g class="const-lines" stroke="rgba(225,67,90,.45)" stroke-width=".7" fill="none">
+        <path d="M30 100 L60 60 L95 85 L130 40 L170 75"/>
+        <path d="M60 60 L75 25 L130 40"/>
+        <path d="M95 85 L110 120 L150 110 L170 75"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="30" cy="100" r="2.4"/><circle cx="60" cy="60" r="3"/>
+        <circle cx="95" cy="85" r="2.2"/><circle cx="130" cy="40" r="3.2"/>
+        <circle cx="170" cy="75" r="2.4"/><circle cx="75" cy="25" r="2"/>
+        <circle cx="110" cy="120" r="2"/><circle cx="150" cy="110" r="2.6"/>
+      </g>
+      <path class="const-heart" d="M100 62 c-6-11 -22-9 -22 3 c0 9 12 15 22 23 c10-8 22-14 22-23 c0-12 -16-14 -22-3 z" fill="#e1435a"/>
+    </svg>
+    <p class="intro-date">JUNE 14, 2026</p>
+    <h1 class="intro-title">A little universe,<br>made just for you.</h1>
+    <p class="intro-sub">200 days of us — one galaxy of memories</p>
+    <button id="enterBtn" class="btn-glow">Enter Our World ♥</button>
+    <p class="intro-hint">best experienced slowly ♥</p>
+  </div>
+</div>
+
+<!-- ============ OPENING DUA — the beginning of our 200th day ============ -->
+<div id="dua">
+  <div class="dua-card">
+    <p class="dua-bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+    <p class="dua-bism-trans">Bismillāhi r-raḥmāni r-raḥīm</p>
+    <p class="dua-label">✦ A DUA TO BEGIN OUR 200TH DAY ✦</p>
+    <p class="dua-arabic" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ ۖ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
+    <p class="dua-trans">Rabbanā hab lanā min azwājinā wa dhurriyyātinā qurrata aʿyunin, wajʿalnā lil-muttaqīna imāmā</p>
+    <p class="dua-mean">“Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us leaders for the righteous.”</p>
+    <p class="dua-src">— Qurʾān · Sūrah Al-Furqān 25:74</p>
+    <p class="dua-join">for Sameer &amp; Nadiya · on their 200th day · Āmīn, ya Rabb 🤲</p>
+    <button id="duaAmeen" class="btn-glow">Āmīn ♥</button>
+    <p class="dua-note">press with your whole heart — then enter our universe</p>
+  </div>
+</div>
+
+<!-- ============ BOTTOM NAV DOCK ============ -->
+<nav id="dock" aria-label="Sections">
+  <a data-to="home" class="active"><span>🌌</span><i>Us</i></a>
+  <a data-to="counter"><span>⏳</span><i>Days</i></a>
+  <a data-to="distance"><span>🌍</span><i>Us ↔</i></a>
+  <a data-to="story"><span>📖</span><i>Story</i></a>
+  <a data-to="words"><span>📜</span><i>Words</i></a>
+  <a data-to="letters"><span>✉️</span><i>Letters</i></a>
+  <a data-to="reasons"><span>🫙</span><i>Reasons</i></a>
+  <a data-to="games"><span>🎮</span><i>Play</i></a>
+  <a data-to="garden"><span>🌸</span><i>Her</i></a>
+  <a data-to="future"><span>🚀</span><i>Future</i></a>
+  <a data-to="secrets"><span>🔐</span><i>Secrets</i></a>
+  <a data-to="finale"><span>🎆</span><i>Finale</i></a>
+</nav>
+
+<main id="world">
+
+<!-- ============ HOME / HERO ============ -->
+<section id="home" class="sec hero">
+  <p class="eyebrow reveal">OUR LITTLE UNIVERSE · JUNE 14 → DECEMBER 31, 2026</p>
+  <h1 class="hero-names reveal">
+    <span id="nameA">Your Name</span>
+    <em class="heartpulse">♥</em>
+    <span id="nameB">Her Name</span>
+  </h1>
+  <p class="hero-tag reveal">200 days of us — and this is only the beginning.</p>
+  <div class="hero-chips reveal">
+    <div class="chip">Day <b id="heroDay">—</b> <small>of 200</small></div>
+    <div class="chip" id="heroDateChip">June 14, 2026</div>
+    <div class="chip">aka <b>Sam ♥ Niya</b> · <b>Joe ♥ Jui</b></div>
+  </div>
+  <div class="daily-card reveal">
+    <span class="daily-label">🌸 Today's message</span>
+    <p id="dailyMsg">…</p>
+  </div>
+  <div class="hero-actions reveal">
+    <button class="btn-soft" id="hugBtn">🤗 Send a hug</button>
+    <button class="btn-soft" id="kissBtn">😘 Send a kiss</button>
+    <button class="btn-soft" id="moodBtn">🌙 How are you feeling?</button>
+  </div>
+  <span class="hheart" data-h="1" title="♥">♥</span>
+</section>
+
+<!-- ============ LIVE COUNTER ============ -->
+<section id="counter" class="sec">
+  <p class="eyebrow reveal">TIME US</p>
+  <h2 class="sec-title reveal">Every second of us</h2>
+  <div class="big-day reveal">
+    <div class="big-num" id="bigDay">0</div>
+    <div class="big-label">days together</div>
+    <div class="big-sub" id="bigSince">since June 14, 2026</div>
+  </div>
+  <div class="clock-grid reveal">
+    <div class="clock-box"><b id="ckH">00</b><small>hours</small></div>
+    <div class="clock-box"><b id="ckM">00</b><small>minutes</small></div>
+    <div class="clock-box"><b id="ckS">00</b><small>seconds</small></div>
+    <div class="clock-box"><b id="ckW">0</b><small>weeks</small></div>
+  </div>
+  <div class="progress-wrap reveal">
+    <div class="progress-head"><span>Our road to <b>Day 200</b></span><span id="progPct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+    <div class="progress-foot"><span>June 14</span><span id="progNow">today</span><span>Dec 31 ★</span></div>
+  </div>
+  <div class="countdown-card reveal">
+    <p class="cd-label">✨ The 200th day arrives in</p>
+    <div class="cd-grid" id="cdGrid">
+      <div><b id="cdD">--</b><small>days</small></div>
+      <div><b id="cdH">--</b><small>hours</small></div>
+      <div><b id="cdM">--</b><small>mins</small></div>
+      <div><b id="cdS">--</b><small>secs</small></div>
+    </div>
+    <p class="cd-note" id="cdNote">December 31, 2026 — our 200-day celebration</p>
+  </div>
+  <div class="stats-grid reveal" id="statsGrid"></div>
+</section>
+
+<!-- ============ DISTANCE — INDIA ↔ BANGLADESH ============ -->
+<section id="distance" class="sec">
+  <p class="eyebrow reveal">TWO COUNTRIES · ONE HEART</p>
+  <h2 class="sec-title reveal">The distance between us</h2>
+  <p class="sec-sub reveal">A border, a half-hour, and about 1,600 kilometres — none of it stood a chance.</p>
+  <div class="dist-stage reveal">
+    <div class="dist-pin">
+      <span class="pin-flag">🇮🇳</span>
+      <b>Chennai</b>
+      <small>India · where I type from</small>
+    </div>
+    <div class="dist-line">
+      <svg viewBox="0 0 420 130" aria-hidden="true">
+        <path class="dist-arc" d="M40 95 Q210 -10 380 95" fill="none" stroke-dasharray="7 9"/>
+        <circle cx="40" cy="95" r="7" class="dot-a"/>
+        <circle cx="380" cy="95" r="7" class="dot-b"/>
+        <text x="210" y="34" class="plane">✈️</text>
+      </svg>
+      <span class="dist-km">≈ 1,600 km of love</span>
+    </div>
+    <div class="dist-pin her">
+      <span class="pin-flag">🇧🇩</span>
+      <b>Bangladesh</b>
+      <small>where my favourite person is</small>
+    </div>
+  </div>
+  <div class="dist-stats reveal">
+    <div class="stat"><b>30 min</b><small>she's always ahead</small></div>
+    <div class="stat"><b>2</b><small>countries, one us</small></div>
+    <div class="stat"><b>∞</b><small>reasons to close the gap</small></div>
+    <div class="stat"><b>0</b><small>chances of giving up</small></div>
+  </div>
+  <p class="dist-quote reveal">“Lag rha hai tum pas ho 🫠🫠” — even from 1,600 km away.</p>
+</section>
+
+<!-- ============ OUR STORY / TIMELINE ============ -->
+<section id="story" class="sec">
+  <p class="eyebrow reveal">CHAPTER ONE, TWO, THREE…</p>
+  <h2 class="sec-title reveal">Our story</h2>
+  <p class="sec-sub reveal">Every important star in our sky, in order.</p>
+  <div class="timeline" id="timeline"></div>
+  <span class="hheart" data-h="2" title="♥">♥</span>
+</section>
+
+<!-- ============ WORDS OF US ============ -->
+<section id="words" class="sec">
+  <p class="eyebrow reveal">THE MUSEUM OF US</p>
+  <h2 class="sec-title reveal">Words of us</h2>
+  <p class="sec-sub reveal">Every sentence worth keeping — from two people who lived on text.</p>
+  <div class="words-grid" id="wordsGrid"></div>
+  <span class="hheart" data-h="3" title="♥">♥</span>
+
+  <div class="whosaid reveal">
+    <h3 class="sub-title">🎮 Who said it?</h3>
+    <p class="muted" style="text-align:center;margin:-8px 0 18px">Twelve real lines. Two hearts. Guess the speaker.</p>
+    <div class="ws-card">
+      <p class="ws-progress">Round <b id="wsRound">1</b> / <b id="wsTotal">12</b> · Score <b id="wsScore">0</b></p>
+      <blockquote id="wsQuote">…</blockquote>
+      <div class="ws-btns">
+        <button class="btn-soft ws-btn" data-w="her"><span class="ws-ic">🍷</span> She said it</button>
+        <button class="btn-soft ws-btn" data-w="him"><span class="ws-ic">💙</span> He said it</button>
+      </div>
+      <p class="ws-verdict" id="wsVerdict"></p>
+      <button class="btn-glow small" id="wsNext" hidden>Next ♥</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOVE LETTERS ============ -->
+<section id="letters" class="sec">
+  <p class="eyebrow reveal">WORDS FROM MY HEART</p>
+  <h2 class="sec-title reveal">Open-when letters</h2>
+  <p class="sec-sub reveal">Sealed with love. Open one whenever you need it.</p>
+  <div class="envelope-grid" id="envelopeGrid"></div>
+  <span class="hheart" data-h="4" title="♥">♥</span>
+</section>
+
+<!-- ============ 200 REASONS ============ -->
+<section id="reasons" class="sec">
+  <p class="eyebrow reveal">A JAR FULL OF US</p>
+  <h2 class="sec-title reveal">200 reasons why you</h2>
+  <p class="sec-sub reveal">One for every day. Pull them all, one heartbeat at a time.</p>
+  <div class="reason-stage reveal">
+    <div class="jar" id="jar">
+      <div class="jar-lid"></div>
+      <div class="jar-glass">
+        <div class="jar-notes" id="jarNotes"></div>
+        <div class="jar-label">REASONS<br><b id="jarCount">0 / 200</b></div>
+      </div>
+    </div>
+    <div class="reason-side">
+      <button class="btn-glow" id="pullReason">Pull a reason ♥</button>
+      <div class="reason-card" id="reasonCard"><p>Tap the jar… your first reason is waiting.</p></div>
+      <button class="btn-ghost" id="revealAll">Reveal all 200</button>
+    </div>
+  </div>
+  <ul class="reason-list" id="reasonList"></ul>
+  <span class="hheart" data-h="5" title="♥">♥</span>
+</section>
+
+<!-- ============ GAMES / PLAYGROUND ============ -->
+<section id="games" class="sec">
+  <p class="eyebrow reveal">THE PLAYGROUND</p>
+  <h2 class="sec-title reveal">Play with me</h2>
+  <p class="sec-sub reveal">Games made for two hearts and one screen.</p>
+
+  <div class="tabs reveal" id="gameTabs">
+    <button class="tab active" data-g="quiz">💕 Quiz</button>
+    <button class="tab" data-g="tat">⚖️ This or That</button>
+    <button class="tab" data-g="scratch">🎲 Scratch cards</button>
+    <button class="tab" data-g="memory">🃏 Memory match</button>
+    <button class="tab" data-g="wheel">🎡 Date wheel</button>
+    <button class="tab" data-g="ttt">⭕ Tic-tac-toe</button>
+    <button class="tab" data-g="calc">💯 Love calculator</button>
+  </div>
+
+  <div class="game-panel active" id="g-quiz">
+    <div id="quizBox"></div>
+  </div>
+
+  <div class="game-panel" id="g-tat">
+    <div id="tatBox"></div>
+  </div>
+
+  <div class="game-panel" id="g-scratch">
+    <p class="game-hint">Scratch each card with your finger or cursor to reveal a hidden compliment.</p>
+    <div class="scratch-row" id="scratchRow"></div>
+  </div>
+
+  <div class="game-panel" id="g-memory">
+    <div class="mem-head"><span id="memMoves">0 moves</span><button class="btn-soft small" id="memReset">Shuffle 🔀</button></div>
+    <div class="mem-grid" id="memGrid"></div>
+  </div>
+
+  <div class="game-panel" id="g-wheel">
+    <div class="wheel-wrap">
+      <canvas id="wheelCanvas" width="340" height="340"></canvas>
+      <div class="wheel-pointer">▼</div>
+      <button class="btn-glow" id="spinBtn">Spin for our date 🎡</button>
+      <p class="wheel-result" id="wheelResult">The wheel of fate awaits…</p>
+    </div>
+  </div>
+
+  <div class="game-panel" id="g-ttt">
+    <div class="ttt-score" id="tttScore">You ♥ 0 — 0 ♡ Her</div>
+    <div class="ttt-board" id="tttBoard"></div>
+    <button class="btn-soft small" id="tttReset">New round</button>
+  </div>
+
+  <div class="game-panel" id="g-calc">
+    <div class="calc-box">
+      <input id="calcA" placeholder="Your name" autocomplete="off">
+      <span class="calc-heart">♥</span>
+      <input id="calcB" placeholder="Her name" autocomplete="off">
+      <button class="btn-glow" id="calcBtn">Calculate our love</button>
+      <div class="calc-result" id="calcResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HER GARDEN ============ -->
+<section id="garden" class="sec">
+  <p class="eyebrow reveal">THE GIRL OF MY DREAMS</p>
+  <h2 class="sec-title reveal">All about her</h2>
+
+  <div class="profile-card reveal" id="profileCard"></div>
+
+  <h3 class="sub-title reveal">🌷 A bouquet for you — tap a flower</h3>
+  <div class="bouquet reveal" id="bouquet"></div>
+
+  <h3 class="sub-title reveal">Things I adore about you</h3>
+  <div class="adore-grid" id="adoreGrid"></div>
+</section>
+
+<!-- ============ OUR FUTURE ============ -->
+<section id="future" class="sec">
+  <p class="eyebrow reveal">TOMORROWLAND</p>
+  <h2 class="sec-title reveal">Our future</h2>
+  <p class="sec-sub reveal">Dreams we haven't lived yet — but we will.</p>
+
+  <h3 class="sub-title reveal">🪣 Our bucket list <small class="muted">(tap to tick — saved on your device)</small></h3>
+  <ul class="bucket" id="bucketList"></ul>
+
+  <h3 class="sub-title reveal">🗺️ Places we will go</h3>
+  <div class="places-grid" id="placesGrid"></div>
+
+  <h3 class="sub-title reveal">⭐ Make a wish</h3>
+  <div class="wish-row reveal">
+    <input id="wishInput" placeholder="I wish for us…" maxlength="80">
+    <button class="btn-glow" id="wishBtn">Release to the sky</button>
+  </div>
+  <div class="wish-sky" id="wishSky"></div>
+
+  <h3 class="sub-title reveal">💌 Time capsule</h3>
+  <div class="capsule reveal">
+    <p class="muted">Write a letter to us. It stays locked until the date you choose.</p>
+    <textarea id="capsuleText" rows="4" placeholder="One day, when you read this…"></textarea>
+    <div class="capsule-row">
+      <label>Unlock on: <input type="date" id="capsuleDate"></label>
+      <button class="btn-glow" id="capsuleSave">Seal the capsule</button>
+    </div>
+    <div class="capsule-status" id="capsuleStatus"></div>
+  </div>
+  <span class="hheart" data-h="6" title="♥">♥</span>
+</section>
+
+<!-- ============ SECRETS ============ -->
+<section id="secrets" class="sec">
+  <p class="eyebrow reveal">THE TREASURE ROOM</p>
+  <h2 class="sec-title reveal">Secrets</h2>
+
+  <div class="hearts-status reveal">
+    <p>Hidden hearts found: <b id="hhCount">0</b> / 7</p>
+    <div class="hh-dots" id="hhDots"></div>
+    <p class="muted">Seven little hearts are hiding across this universe. Find them all.</p>
+  </div>
+
+  <div class="door reveal">
+    <div class="door-visual">🔐</div>
+    <h3>The final door</h3>
+    <p class="muted">A letter lives here, guarded by a secret only we know.<br>Hint: our first day, written as numbers (DDMMYYYY).</p>
+    <div class="door-row">
+      <input type="password" id="doorPass" placeholder="Whisper the password…">
+      <button class="btn-glow" id="doorBtn">Unlock</button>
+    </div>
+    <div class="door-content" id="doorContent"></div>
+  </div>
+
+  <div class="legend reveal">
+    <h3>📜 Legends of this universe</h3>
+    <ul>
+      <li>They say an ancient code — <b>↑ ↑ ↓ ↓ ← → ← → B A</b> — stirs the sky.</li>
+      <li>They say the constellation answers to those who click the title five times.</li>
+      <li>They say the console keeps a love letter for the curious.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section id="finale" class="sec">
+  <canvas id="fireworks"></canvas>
+  <p class="finale-bism reveal" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+  <p class="eyebrow reveal">THE LAST DOOR · DAY 200</p>
+  <h2 class="sec-title reveal finale-title">200 days.</h2>
+  <p class="sec-sub reveal">Two countries. One border. Countless messages.<br>One girl. One story. A thousand more days to come.</p>
+  <button class="btn-glow reveal" id="finaleBtn">Read my final letter ♥</button>
+  <div class="final-letter" id="finalLetter">
+    <p class="fl-dear">My Niya,</p>
+    <p>Two hundred days ago, an ordinary conversation across a border quietly became the beginning of something extraordinary. I didn't know then that your 👉👈 would become my favourite notification, your “bolo na” my favourite command, and your “Na jao, meri paas rho” the sentence I'd build a universe around.</p>
+    <p>We haven't made it easy for ourselves — two countries, two timezones, a world full of questions. But look at us: stories instead of silence, Hallerbos instead of excuses, “I want you” instead of maybe. You taught me that distance is just a number that hasn't met courage yet.</p>
+    <p>This little universe is ours — every star a second, every letter a heartbeat, every reason a day I counted until I ran out of words and started inventing new ones. I built it because some feelings deserve more than a message. They deserve a world.</p>
+    <p>So before the next 200 begin, I'll leave you with the dua I started this day with — and mean every syllable of: <i>Rabbanā hab lanā… qurrata aʿyunin</i>. May He make my eyes cool with you, and yours with me. Āmīn.</p>
+    <p>If I had to choose again — in every universe, on every timeline, across every border — I'd still find you. I'd still choose you.</p>
+    <p class="fl-sign">Forever yours,<br><b id="signName">Syed Sameer ♥</b><br><small>your Sam · your Joe · your pagal</small></p>
+    <p class="fl-day" id="finaleDayLine">Happy 200 days of us ♡ · June 14 → December 31, 2026</p>
+  </div>
+  <span class="hheart" data-h="7" title="♥">♥</span>
+</section>
+
+<footer>
+  <p>made with ♥ · <span id="footNames">Your Name & Her Name</span> · June 14 → December 31, 2026</p>
+  <p class="muted">This universe belongs to two people only.</p>
+</footer>
+
+</main>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="letterModal">
+  <div class="modal-card">
+    <button class="modal-x" data-close>×</button>
+    <div class="modal-emoji" id="lmEmoji">✉️</div>
+    <h3 id="lmTitle"></h3>
+    <div class="letter-body" id="lmBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="moodModal">
+  <div class="modal-card">
+    <button class="modal-x" data-close>×</button>
+    <h3>How is your heart today?</h3>
+    <div class="mood-row" id="moodRow"></div>
+    <p class="mood-answer" id="moodAnswer"></p>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================================================================
+   ⭐ EDIT ME FIRST — names, dates, password
+   ================================================================ */
+const CONFIG = {
+  yourName: "Syed Sameer",          // ← your name
+  herName:  "Nadiya Akther Jui",    // ← her name
+  yourShort: "Sam",                 // what you're called
+  herShort:  "Niya",                // what she's called
+  nicknames: "aka Sam & Niya · Joe & Jui",
+  startDate: "2026-06-14",          // the day you met
+  day200:   "2026-12-31",           // your 200-day celebration
+  doorPassword: "14062026"          // secret door (DDMMYYYY of your first day)
+};
+
+/* ---------------- DAILY MESSAGES (30 — rotates by date) ---------------- */
+const DAILY = [
+  "Good morning, cutie. Somewhere in Bangladesh it is already 30 minutes into your day — I am catching up, as always. ♥",
+  "Na jao. Meri paas raho. (Staying right here, ji.)",
+  "Reminder: out of everyone in this world, you chose to talk to me. I still can't believe my luck.",
+  "If today feels heavy, come rest here. This whole universe was built for two people — you're one of them.",
+  "Tum itna cute kyu ho — a question I have asked my own heart every single day since July.",
+  "Your good morning is the only notification my heart actually waits for.",
+  "I hope something makes you laugh today. If nothing does — hi, I'm here, that's my job.",
+  "Pagal? Sirf tumhare liye. (Lifetime subscription, remember?)",
+  "Whatever happens today, remember: one person in India thinks you're the best thing in his sky.",
+  "I'd cross the border, the timezone, and every doubt in the world just to hand you chai exactly how you like it.",
+  "Somewhere between 'Are we friends?' and 'Best friend ki tarha', we became my favourite story.",
+  "Your 'Ty g' with those 🤭🤭 — still the cutest receipt of affection in history.",
+  "Take care of my favourite heart today — it lives with you, 30 minutes ahead of me.",
+  "If I could bottle your laugh, I'd open it on every grey day between Chennai and Dhaka.",
+  "You are my favourite chapter, and I have re-read your messages more times than I'll admit.",
+  "The stars are just showing off tonight — they're trying to compete with a girl who named a plant Snowy.",
+  "Missing you is my full-time job, and honestly? I'm overqualified.",
+  "I hope you know how proud of you I am — on the loud days, the quiet days, and the days the world asked questions.",
+  "Your voice is still my favourite sound. 'Tumhari awaz sunni hai' — you have no idea what those words did to me.",
+  "Even on my worst days, loving you is the easiest thing I do.",
+  "I keep counting days — not because I'm waiting, but because every one with you is a prize.",
+  "You make ordinary moments feel like scenes from a film we haven't watched yet. (Your Name, but real.)",
+  "If happiness had a face, it would send 👉👈 and say 'ye rakhlo'.",
+  "I'd choose you again today, tomorrow, and every alternate timeline — even the ones where the distance is worse.",
+  "The world is loud, but your name is my favourite quiet.",
+  "You're the softest part of my hardest days — 'Meri paas rho' lives rent-free in my heart.",
+  "Sleep well tonight. I'll keep the stars company until your morning begins (30 minutes before mine, obviously).",
+  "You're not just my favourite person — you're my favourite adventure, real and imagined.",
+  "Every love song makes sense now. It was all about a girl who types 'Ami tumar paglami pchondo kori'.",
+  "Here's to us: two hearts, one galaxy, a border in between, and two hundred days of choosing each other."
+];
+
+/* ---------------- OUR STORY TIMELINE ---------------- */
+const TIMELINE = [
+  { date:"June 14, 2026", emoji:"🌌", title:"The day it all began", text:"Two people, two countries, one conversation that refused to stay ordinary. India and Bangladesh suddenly had a bridge with our names on it." },
+  { date:"July 1–2, 2026", emoji:"💬", title:"'Are we friends?'", text:"You asked the question that wasn't really about friendship. My answer: 'Best friend ki tarha.' Best friend ki tarha… and then some." },
+  { date:"July 8, 2026", emoji:"📖", title:"The first story I wrote for you", text:"A boy who collected smiles. You said 'I love this story' — then asked if our chats were inside it. They were. They always are." },
+  { date:"July 14, 2026", emoji:"🎤", title:"Your first voice to me", text:"'Tumhari awaz sunni hai 🥲🤭 … Kuch bolo phirse … Bolo na' — you wanted to hear me. My mom sat opposite me. I still have never been more shy and more happy." },
+  { date:"July 22, 2026", emoji:"🤍", title:"The words came out", text:"'Nahi kar sakta ji… lekin ek baat sach hai, main aapse bahut pyaar karta hoon.' I said it. I'd say it again." },
+  { date:"July 29–31, 2026", emoji:"🌧️", title:"The storm — and your birthday", text:"The world asked questions: age, time, distance. Then July 31 arrived, and you gave me your eyes: 'Ye rakhlo abh baad mai bhejungi pic 👉👈'. 'Main wait kar lunga.' And you said yes — to us." },
+  { date:"August 2026", emoji:"🌲", title:"Our forest date (via Google Maps)", text:"Hallerbos, Belgium. No people, just us. When I pretended to lose you: 'Mujhe le chlo apne pas.' When I described the lake and mountains: 'Tum ho, ye sab chdo.' You were right — you were the scenery." },
+  { date:"August 2026", emoji:"🤡", title:"'I want you'", text:"'Na jao. Meri paas rho. Mai tumhe khona nhi chahti. I wanna talk with u. I said I want u. I want you. To kan pe ghusa le ye baat.' — My favourite sentence in any language." },
+  { date:"December 8, 2026", emoji:"✍️", title:"'Say our love story'", text:"You asked the sky to tell our tale. It told me to build you a universe instead. So here we are." },
+  { date:"December 31, 2026", emoji:"🎆", title:"DAY 200 — our celebration", text:"Two hundred days of a border-crossing, story-telling, pagal-calling love. And this page? It's only the beginning." }
+];
+
+/* ---------------- OPEN-WHEN LETTERS ---------------- */
+const LETTERS = [
+  { id:"sad", emoji:"🫂", title:"Open when you're sad", sub:"for the heavy days",
+    body:"Hey you.\n\nI know today is heavy. You don't have to be strong right now — not here, not with me.\n\nWhatever the world said to you today, I disagree. I've seen your heart up close — the girl who named a fluffy plant Snowy because baraf gir raha tha on it. That heart is the bravest, kindest thing I know.\n\nBreathe. Drink some water. Let me hold you in spirit until I can hold you for real.\n\nAnd remember: after every single bad day of yours so far, there has been a morning. Your morning starts 30 minutes before mine — so I'll already be awake, praying yours is gentle.\n\nI love you. Extra today.\n\n— your pagal ♥" },
+  { id:"miss", emoji:"🌙", title:"Open when you miss me", sub:"I'm right here, ji",
+    body:"I miss you too. Like, a ridiculous amount.\n\n1,600 kilometres, one border, two timezones (half of one, technically — you're always 30 minutes ahead of me, showing off).\n\nBut here's the thing: distance is just space between two people who keep choosing each other. And we're very good at choosing each other.\n\nClose your eyes for a second. 'Lag rha hai tum pas ho 🫠🫠' — that feeling? That's me, sending the biggest hug your phone has ever tried to carry.\n\nCount the days with me — they're all leading somewhere beautiful. And someday the count will be 'days we've been in the same room.'\n\n— yahin hoon ji ♥" },
+  { id:"sleep", emoji:"✨", title:"Open when you can't sleep", sub:"story time",
+    body:"Still awake? Good. Sit properly, blanket laga lo, and listen.\n\nEk ladka tha… jo har raat ek hi ladka ke sapne dekhta tha. (Yes, you. It's always you.)\n\nTonight's story is simple: one day, the distance stops being a line on a map. The door opens, and there you are — real, slightly taller than I imagined, immediately teasing me about something.\n\nIn that story I don't say anything clever. I just say 'ji' and hand you chai and we watch the rain like two people who finally ran out of things to be scared of.\n\nNow close your eyes and go there. I'll meet you in the dream.\n\nGoodnight, my favourite person. Sweet dreams, Niya.\n\n— your storyteller ♥" },
+  { id:"doubt", emoji:"💪", title:"Open when you doubt yourself", sub:"the truth about you",
+    body:"Listen carefully, because this is objective fact:\n\nYou are more capable than you think, more loved than you feel, and more beautiful than you'll ever give yourself credit for.\n\nI've watched you handle hard things with grace you don't even notice you have. I've seen you be kind when the world gave you reasons not to be. I've read 'Mashallah. Meri nazar na lag jaye' back at you a thousand times because it's true.\n\nThe voice that says 'not enough'? It's wrong. I've checked. Repeatedly.\n\nYou are enough. Exactly as you are. Today and always.\n\n— your biggest fan who is definitely not crying ♥" },
+  { id:"distance", emoji:"🌍", title:"Open when the distance hurts", sub:"India ↔ Bangladesh",
+    body:"Come here.\n\nSome days the border feels longer than it is. Some days the half-hour timezone gap feels like a wall. Some days you'll think: 'why is it so hard?'\n\nHere's my answer: because it's real. Cheap things are easy. Ours is not cheap — ours is built from stories, voice notes, Google Maps forests, and two people refusing to let a map decide their story.\n\nOne day this letter will be funny. Because you'll be here — 'Mujhe le chlo apne pas' — and I'll say: already done.\n\nUntil then: I'm on this side of the border, awake in your timezone, choosing you.\n\n— tera/jiya... always ♥" },
+  { id:"cute", emoji:"🥰", title:"Open when you need to hear you're cute", sub:"evidence attached",
+    body:"Official statement, time-stamped and verified:\n\n'Cutie.'\n'Wow how cute u r.'\n'Tumhara smile bohot cute hai yaar.'\n'Tum itna cute kiu hooooo.'\n'Tum to ho hi itna cute isme meri kya galti hai.'\n'Mashallah. Meri nazar na lag jaye.'\n\nWait — these are things YOU said to ME. Wrong folder? No. It's deliberate:\n\nThe girl who notices everyone's cuteness cannot be blind to her own. You are the cute one. The 👉👈, the ☺☺, the way you type 'Ty g' like a tiny empress.\n\nRead it again. Believe it.\n\n— the guy who answers 'ask my mom' ♥" },
+  { id:"angry", emoji:"🌊", title:"Open when you're angry at me", sub:"read this slowly",
+    body:"Okay. Breathe with me once: in… and out.\n\nYou're allowed to be angry. You're allowed to say it out loud — in Bangla, in Hindi, in ALL CAPS, with clown emojis if you want. 🤡\n\nI'm not going anywhere. Your anger doesn't scare me and it doesn't change us. Remember the deal: you're the only one with a lifetime subscription to call me pagal — so obviously you're stuck with me.\n\nWhen you're ready, we'll figure it out together. You and me versus the problem — never you versus me.\n\nUntil then: scream into a pillow, text me in caps, I'll wait. 'Main yahin hoon ji.'\n\n— still yours ♥" },
+  { id:"courage", emoji:"🚀", title:"Open when you need courage", sub:"before the hard thing",
+    body:"Whatever you're about to face — the family talk, the exam, the difficult day, the leap — carry something with you:\n\nMy complete, unwavering, no-conditions faith in you.\n\nYou've done brave things before when you didn't feel brave. You told a stranger across a border your real feelings. You said 'I want you' out loud. That's not weak — that's the bravest thing a heart can do.\n\nAnd no matter how it goes, there's a person waiting on the other side of it: 'I knew you could' or 'come here, it's okay'.\n\nThe future we're building — degree, job, families, one roof — is being laid brick by brick TODAY. Every hard thing you do now is a brick.\n\nGo be unstoppable. I'll be right here cheering. (With chai.)\n\n— your Sam ♥" },
+  { id:"want", emoji:"💫", title:"Open when you want to hear 'I want you'", sub:"her words, my promise",
+    body:"You once said it plainly, and I've kept it safe ever since:\n\n'I wanna talk with u.'\n'I said I want u.'\n'I want you.'\n'To kan pe ghusa le ye baat.'\n\nSo here it is, shoved into YOUR kan:\n\nI want you. In the mornings before your 30 minutes start. In the stories I write. In the forests I find on maps. In every version of the future I'm brave enough to imagine.\n\n'Mai tumhe khona nhi chahti' — and I have no intention of being lost.\n\nCome here. (Or I'll send another story until you do.)\n\n— your permanent fixture ♥" },
+  { id:"forever", emoji:"♾️", title:"Open on a very random day", sub:"just because",
+    body:"Hi. This letter has no occasion. No emergency. No special reason.\n\nIt's just me, stopping the whole day to say:\n\nI love you on Tuesdays. I love you in the rain. I love you when you're busy and when you're bored and when you send 👉👈 instead of words.\n\nNothing happened — and I still want to tell you everything. 'Kya kar rhi hu pta hai tumhe?' Yes. That's the whole point of this universe: I always want to know.\n\nCarry on being wonderful. I'll be here, quietly amazed, as always.\n\n— Sam, forever your Joe, your pagal, your storyteller ♥" },
+  { id:"us", emoji:"🌉", title:"Open when you think we won't make it", sub:"read this before you give up on us",
+    body:"Hey. Come here.\n\nSo you're thinking it — the thought that visited us once in August, when you said it out loud: 'Mai saf saf bol rhi hu sam hamara kuch nhi hoga.'\n\nI'm not going to answer that with a promise written in capital letters. I'll answer with what I can keep: every day, a little closer. My side of the border, your side of the border — and one day, no border at all. 'Step by step ji ek din sach mein tumhare saamne khada hounga.'\n\nYou also once asked if you were the only one allowed to call me pagal. You're right — you're the only one. That's not a small thing, Niya. That's a lifetime subscription.\n\nAnd remember the story I told you: the prettiest love story isn't the one with perfect answers — it's the one where 'Pagal', 'Take care ji', 'Khaana kha liya?' and 'Na jao...' are enough. Ours is exactly that.\n\nSo no — we don't 'kuch nhi hoga' our way out of this. We write the next chapter. Meri favourite love story woh hai jisme main aur tum hain, and it is nowhere near the end.\n\nAaj ho na? Haan. Toh aaj ke liye itna hi kaafi hai.\n\n— your Sam ♥" },
+];
+
+/* ---------------- 200 REASONS WHY YOU ---------------- */
+const REASONS = ["The way your eyes light up when you're excited — the same eyes you gifted me on my birthday.",
+"You named a fluffy white plant Snowy because baraf gir raha tha on it. That's your whole soul: finding winter in ordinary things.",
+"'Tum itna cute kyu hooooo' — asked daily, answered never, felt every time.",
+"Your 👉👈 before anything shy. I can recognise it in a crowd of emojis.",
+"You wanted to hear my voice. 'Tumhari awaz sunni hai 🥲🤭 … Bolo na.' My shyness and my happiness fought a war that day.",
+"You send 'Ty g' like an empress confirming a decree. Adorable.",
+"You speak Bangla, Hindi and English — and you chose to be most yourself with me in all three.",
+"'Ami tumar paglami pchondo kori' — I like your madness. Best compliment I have ever received in any language.",
+"You read my stories and asked 'To hamara baat add tha kya story mai?' — yes, Niya. Always yes.",
+"You made me the main character of a story before I even met you.",
+"The cats that spelled I LOVE YOU. You hid love inside play — your signature move.",
+"You said 'Mujhe le chlo apne pas' in a forest that didn't exist. I'm working on making it exist.",
+"When I described mountains and lakes, you said 'Tum ho, ye sab chdo.' You chose me over scenery. I'll never get over that.",
+"'Laga ki ham waha hi hai' — me too. Every single time.",
+"You call me Cutie Pie and expect me to function normally afterwards. Impossible task.",
+"'Sirf aapke paas lifetime subscription hai mujhe pagal bulane ka' — and you immediately audited me: 'To sirf mai hi bula sakti hu pagal?' Correct. Only you.",
+"You said 'I'm so sad now i want a kiss' and then blamed me: 'Tune mujhe pagal bana diya hai.' Case dismissed. I'm guilty.",
+"You noticed my smile and said 'Mashallah. Meri nazar na lag jaye.' You protect me from things you believe in. That's faith and love in one sentence.",
+"You asked 'Do you want to spend all your time with me?' — yes. Obviously yes. Trivially yes.",
+"'I only talk to my own people.' I've been 'apna' ever since.",
+"You wanted to SEE me angry — deliberately provoking me just to watch my reactions. Chaotic angel behaviour.",
+"You edited my video yourself and claimed it as yours: 'It's my video, not yours.' Consider it a lease. Forever.",
+"You asked for videos with crying emojis when I said no. Your persistence is terrifying and cute.",
+"You asked when I'd get angry with you, and I said never. Still true. Still true forever.",
+"You say 'Na jao. Meri paas rho.' Like I could ever.",
+"'Mai tumhe khona nhi chahti kabhi.' I have read that line enough times to power a small city.",
+"'I wanna talk with u. I said I want u.' You made four messages sound like a vow.",
+"You joked you were becoming a clown for me — 🤡 — and my heart broke and healed in the same second.",
+"You corrected my overthinking every single time. You are my reality check and my soft place.",
+"You gave me a dream secret, watched me suspense-build for days, got adorably annoyed, then forgave me. That's love with patience.",
+"You asked 'Iska meaning kal dungi dhundke tumhe' — you always come back with answers. You never let a thread dangle.",
+"You told me a kabiraz said a jinn has its eyes on me, and thanked Allah the fairies don't trouble me. Your spiritual side is beautiful.",
+"You said 'Allah ke shukr hai' — your faith is woven into how you love. I admire it deeply.",
+"You were honest about Tharu instead of hiding it. You trusted me with the uncomfortable truth. That built something permanent.",
+"You told me 'Uska religion bhi alag hai. Mai to Muslim hu.' You told me who you are, plainly. I fell deeper.",
+"You said 'Kis kis ko dil du' and laughed. Your heart is generous — but it has an address now. It's mine.",
+"You once said 'Tum kabhi bhi mere liye wait mat karna' — selfless to a fault. (I'm still here. Some rules I break.)",
+"You asked 'Tumhe kya lagta hai ham dono abh jyada kareeb aa gye hai kya' — yes. Every day closer than the last.",
+"You told me 'Meri life meri hat mai nhi hai.' I can't rewrite your story, but I can promise this: wherever I exist in it, you will never be alone in it.",
+"You shared your sadness with me, not just your smiles. Thank you for trusting me with the heavy things.",
+"You wished me happy birthday when you weren't feeling well yourself. Selfless.",
+"You gave me your eyes as a gift: 'Ye rakhlo abh baad mai bhejungi pic 👉👈 🙃🙃'. Best. Birthday. Ever.",
+"I said 'Full photo tabhi jab aapka mann ho. Main wait kar lunga.' You replied 'Ty ☺☺' — and waited. We waited for each other. That's our whole story in one exchange.",
+"You said yes — to the story, to the friendship, to continuing. I celebrated like it was a festival.",
+"On July 2 you asked 'Are we friends?' — the most loaded question anyone has ever asked me.",
+"You replied 'Best friend ki tarha' — the exact right amount of safe and special.",
+"You said 'Current khilaungi. Roo mat. Bhuk lagi he tujhe🙂' — threatening me with electricity AND feeding me in one message. Peak you.",
+"You asked 'Agar koi baby ko god me lelu to kiss' mid-conversation like it was normal science. Never change.",
+"You said 'Abh maza aya' after our power-cut-dream misunderstanding. Our fights have happy endings. Every time.",
+"You told me I dream about messaging you and made me confess it under pressure. You interrogate with love.",
+"You asked for my handwritten-pages thing and promised not to make fun of me. You kept your promise. I noticed.",
+"You said 'Fur to ho na?' and 'Mute hai' — the way you check on my world before yourself.",
+"You said 'Agar meri koi reply na aye to samajhna mai so gyi hu' — a bedtime protocol written just for me. I follow it religiously.",
+"You send 'good morning' energy without the words — your first message sets my whole day's temperature.",
+"You watched Your Name with me and Suzume with me — two films about distance and fate. We took notes.",
+"You love anime, emotional stories, romance and happy endings. You're a happy ending waiting to happen.",
+"You said 'Wow' and 'I love this story' — two of the greatest reviews in literary history.",
+"You ask mysterious questions like 'Kya kar rhi hu pta hai tumhe?' just to watch me panic. Teasing is your love language.",
+"You said 'Nasha ho gya hai lol mai pagal ho rhi hu' — the feeling is extremely mutual, for the record.",
+"'Lag rha hai tum pas ho 🫠🫠' — you melt when I'm near, even virtually. I keep that 🫠 in a museum.",
+"'Sam ka baccha mar gya kya abh' — you check on my silence with drama. I adore it.",
+"'Lagraha tha kal apna haq jata rhe the' — you felt my absence as a loss. I promise it will only ever be temporary.",
+"You asked about the finger heart 🫰 and Korean words just to speak my language better. You were already learning 'us'.",
+"You said 'Do you want to spend all your time with me?' — designing our future in questions since day one.",
+"You're 4 months older and you never let me forget it. (I love that you do.)",
+"You're 20 and carrying the world's weight with jokes and 👉👈. You're stronger than you know.",
+"You said 'Tum mujhko nhi samajhte' and then stayed anyway until I understood. Patience is your superpower.",
+"You called me 'cutie' in front of your own shyness. Bravest girl I know.",
+"You wanted 'view once' photos and gave me full choice. You taught me consent is romantic.",
+"You said 'Ty' with ☺☺ — softness as a style.",
+"You type 'ji' back at me sometimes. When you do, I float for hours.",
+"You said 'Bolo na' when I was shy. Two words that turned me inside out.",
+"You asked for stories like a kid at bedtime — and I got to be the one who tucks you in.",
+"You kept my dream secret story alive for days just to torture me cutely. I'd let you torture me forever.",
+"You said 'Pyaar to nahi ho gaya?' with a straight face. Niya. Niya, please.",
+"You flirt in questions. You confess in jokes. You love in 'pagal'. I understand your language now.",
+"You say 'Meri nazar na lag jaye' while roasting me. Affection with warning labels.",
+"You asked 'To sirf mai hi bula sakti hu pagal' — I have never answered a question faster in my life.",
+"You said 'Pagal hone k liye 🤭🤭' and accepted the subscription. No refunds. Ever.",
+"You gave me the nickname Pagal and made it the sweetest word in Hindi.",
+"You called me your Cutie Pie — internationally trademarked cuteness, by you.",
+"You once said 'I'm so sad now i want a kiss' and my brain shut down for three business days.",
+"You say 'hamesha' when you mean 'sometimes'. I keep receipts. (Affectionate ones.)",
+"You care about whether I ate, slept, rested — 'Bhuk lagi he tujhe🙂'. You mother me and flirt with me simultaneously.",
+"You said 'tum free ho?' before anything — you always ask permission to take up space in my day. You never have to.",
+"You told me your stomach hurt and expected me to worry naturally, not robotically. You taught me how to love better.",
+"You said my messages sounded robotic — and by teaching me to be human, you became my favourite human.",
+"You prefer 'tu' over 'aap'. The closeness lives in the grammar.",
+"You dislike formal texts. This is why all my love letters to you sound like a friend at 2 AM — your style, my devotion.",
+"You laugh at my worst jokes. Every single one. Including this one.",
+"You make 'we' sound better than 'I' — even when 'we' is two SIM cards and a dream.",
+"You said 'Mai to Muslim hu' — your identity, stated with quiet pride. I love the girl who knows who she is.",
+"You pray, you believe, you say Allah ke shukr. Loving you makes me want to pray more too.",
+"You said 'Kabiraz' stories at midnight. Your world is more magical than fiction.",
+"You stayed up with me past every sensible bedtime. Timezones are fake when it's us.",
+"You remember what I'm afraid of and you work around it.",
+"You call me 'Sam ka baccha' like you own me. You do.",
+"You asked if I was only crazy for her. 'Only you for ji.' Still true.",
+"You tested my 'never get angry' claim and lost — because I meant it.",
+"You wanted to see me angry so you could see me react. You wanted all of me, even the loud parts.",
+"You say 'wow how cute u r' like it's weather. It's not weather, it's YOU.",
+"You made Google Maps romantic. Streets. Forests. Blue lines. A date.",
+"You picked Hallerbos — a real forest in Belgium — for our first date. Ambitious girl.",
+"You wanted places with tulip fields. You want beauty. I want to give it to you.",
+"You said 'Mujhe le chlo apne pas' when I joked about losing you. Message received. Load complete.",
+"You said 'Tumhare pas rakhlo mujhe' — I've built a whole universe around that one sentence.",
+"You said 'I like you very much.' Plainly. Boldly. Like a queen.",
+"You said 'Tum ho, ye sab chdo' — you'd rather have me than mountains. (The mountains are jealous.)",
+"You described holding hands in a forest that exists only in our heads — and it felt more real than most things.",
+"You asked not to be left. I filed that under 'permanent instructions'.",
+"You say 'Lag rha hai tum pas ho' and I would run across any border to keep being the reason.",
+"You asked 'Kya kar rhi hu pta hai tumhe?' — yes, and I always want to know more.",
+"You told me 'Wo log mujhe jeene nhi de rhe' — I can't fix it all, but I can be the person you tell. Always.",
+"You dream with me about places we've never been. Most people can't do that with people they've met.",
+"You said 'ham dono' — 'both of us'. The word 'us' has a Bangla accent and I love it.",
+"You made me write stories to reach you. You made me a better writer by being a better audience.",
+"You said 'I wanna talk with u' during my worst overthinking. You're my emergency contact and my calm.",
+"You said 'To kan pe ghusa le ye baat' — shoved love directly into my ear. Permanent residence granted.",
+"You say 'Mai tumhe khona nhi chahti' like a promise you're making to yourself too.",
+"You asked me to never wait — selfless to a fault. (I'm still here. Some rules I break.)",
+"You asked 'Tumhe kya lagta hai ham dono abh jyada kareeb aa gye hai kya' — closer every day, Niya. Closer every day.",
+"You were honest about marriage timing instead of stringing anyone along. Your honesty is expensive and rare.",
+"You asked my opinion when suitors came. You wanted me, not just my attention. I felt that.",
+"You said 'Meri abh shadi karne k time ho gya hai' — and stayed anyway. We're fighting time together. That's serious.",
+"You taught me patience is not waiting quietly — it's building something while you wait. So I built this.",
+"You said 'Ruko to' and made me pause mid-sentence. You control time itself.",
+"You say 'sry' when YOU were ignored. You apologise for existing sometimes. Stop it. You're allowed to take up the whole sky.",
+"You said 'Ignored me. Wow.' — you noticed my absence immediately. I will never disappear on purpose again.",
+"You said 'Samjhi' after my excuses. You understand me faster than I explain myself.",
+"You wished me on my birthday when you were unwell. Your love shows up sick. That's devotion.",
+"You gave me your eyes — literally — and said 'baad mai bhejungi'. I'm still waiting. Patiently. (Main wait kar lunga.)",
+"You said 'Aankhon ka gift bhi bohot pyara hai' — wait, I said that. But you smiled at it. So you gifted me the smile too.",
+"You asked 'Kya karoge abh?' like I have plans other than you. I don't.",
+"You told me 'searching for hindi dub' — you wanted to watch things in MY language. Effort = love, and you're fluent in it.",
+"You said 'hamesha mere liye' in a voice note once and I replayed it until the battery begged.",
+"You have a 'Mute hai' era and an 'active' era and I love both versions.",
+"You said 'Free to ho na?' — you make sure my time is mine before you take it. Gentle queen.",
+"You said 'Ty ji' once — and I ascended.",
+"You type 'kru' instead of 'karu' and it's the cutest misspelling in South Asia.",
+"You sent '🙃🙃' as a personality trait. Relatable queen.",
+"You say 'na ji' when you want to keep secrets. Your 'na ji' drives me crazy (affectionately).",
+"You said 'don't ask it' about the dream and made me beg. You know exactly how much suspense I can take.",
+"You said 'plzzz say' when I begged you — you reverse-tease. Champion of the game.",
+"You said 'bye' like it was a punishment for me. You knew. You always knew.",
+"You told me 'I'm talking... wait, I told the sky about you' — and the sky told me to build you this.",
+"You ask 'Kiu sry bol rhe the' — you demand explanations for my guilt. You won't let me carry things alone.",
+"You said 'WOW' in caps when surprised. Your caps are my favourite typography.",
+"You chose black and maroon — colours of night and devotion. Very you.",
+"I like blue — you like black and maroon. Together we're a whole twilight.",
+"You're from Bangladesh — the land of rivers, poetry and my favourite person.",
+"I'm from India — the land of chai, chaos and the boy who loves you.",
+"Two countries, one border, zero chance of ordinary love.",
+"1,600 km between us and somehow you're the closest person in my life.",
+"You live 30 minutes ahead of me. I've been chasing your timezone since June.",
+"Your morning starts before mine. I like that — I get to wake up to someone who already thought of me.",
+"You say 'Allah hafiz' like it's a blessing wrapped as goodbye. It is.",
+"You said 'Khuda hafiz' back once and I pretended my heart didn't melt. It melted.",
+"You call me 'jii' teasingly — the extended 'ji' is a personality.",
+"You say 'haa ji' to agree. Two syllables of joy.",
+"You said 'bolo na pls' — polite and commanding at once. Ruler behaviour.",
+"You said 'Nhi chod do tum khana khane chale jao' — you'd rather go hungry than disturb me. (I came back anyway.)",
+"You said 'Tharu jo hai na…' and told me everything. Transparency is your love language #2.",
+"You said 'Wo bar bar ek hi ba[ar]' — you were annoyed at persistence. (I took notes: be persistent, but be US.)",
+"You said 'Uska religion bhi alag hai' — you filter the world by values, not vanity.",
+"You asked 'Ur age? And my age?' — you do maths in your head for us. We're both round it off: together.",
+"You said 'So age is matter here' — and then decided it wasn't. Your heart outvoted your logic. Good vote.",
+"You said 'Ruko to' — commanding silence with three words. Powerful.",
+"You said 'There are many people like that' — you refused to be compared. Correct. There is no one like you.",
+"You said 'koi baat nahi' after every storm. Your forgiveness is oceanic.",
+"You said 'Main wait kar lunga' — wait, that was ME. But you waited too. We both waited. We both won.",
+"You kept talking after every misunderstanding. That's not luck — that's choice. You chose us, repeatedly.",
+"You said 'Maza aya' when things got light again. Our repair speed is world-class.",
+"You ask 'ab kaisi hai?' about my day first. You pour before you're poured into.",
+"You said 'tum bas rest kar, baaki sab baad mein' — in MY words back to me. You listen. You really listen.",
+"You said 'update dete rehna, tension hoti hai' — you worry like a wife already. (My favourite worry.)",
+"You said 'medicine li kya?' — care in four words.",
+"You said 'Soya thoda?' at weird hours. You guard my sleep like it's yours. It is.",
+"You said 'have a beautiful day' back to me once and I kept it for the whole week.",
+"You said 'tqsm ji' — thank you so much, my style, your grace. We mirror each other. That's love in grammar.",
+"You said 'take care ji' and disappeared into your night. I took care. I always do. (Of myself, so I can be here for you.)",
+"You said 'good morning' before checking anything else. Priority: confirmed.",
+"You said 'ji' to my jokes. Acceptance of my humour is sainthood.",
+"You said 'hahaha' with actual h's — you laugh loud in text. I hear it.",
+"You sent '😂😭🥺' in that order once. Emotional range: Olympics.",
+"You said 'hmm' and I wrote four paragraphs analyzing it. (You knew you would.)",
+"You said 'acha' — and I knew it wasn't acha. Your 'acha' has weather warnings.",
+"You said 'theek hai' twice — meaning it was NOT theek hai. I've learned your meteorology.",
+"You said 'koi baat nahi' when it WAS baat nahi. Forgive me faster next time — I'm learning.",
+"You said 'let it be' and didn't mean it. You say 'leave it' like you don't want to be left. I hear the subtext now.",
+"You said 'ok' — just 'ok' — and I rebuilt my entire personality to fix it. (I'm better now.)",
+"You said 'goodnight' and stayed awake anyway. Same, Niya. Same.",
+"You said 'so ja' to me like a mother, a best friend, a future. Sleep commands from you are hugs.",
+"You said 'dream about me' — like I could dream about anything else. (The power-cut dream was real, by the way.)",
+"You said 'I'm fine' once and I didn't believe you. You said 'I'm happy' and I believed every letter. Want more of those.",
+"You said 'miss u' first once. I have framed it mentally. It hangs in my best room.",
+"You said 'call me' — wait, you said 'Tum bolo' — and my voice cracked. You still love the cracked version.",
+"You said 'phirse bolo' — asking me to repeat myself like I'm a song you like. Replay value: infinite.",
+"You said 'bolo na' three times in a row. Impatience = desire. I know your code now.",
+"You said 'Sun rhi hu' — I hear your smile in those three words every time.",
+"You — just you — are the reason for every reason above."
+];
+
+/* ---------------- GAMES DATA ---------------- */
+const QUIZ = [
+  { q:"What did she name mom's white fluffy plant?", opts:["Chintu","Snowy","Fluffy","Barfi"], a:1 },
+  { q:"Which film did we watch together?", opts:["Your Name (2016)","Avatar","Titanic","DDLJ"], a:0 },
+  { q:"What does she call me when being extra sweet?", opts:["Idiot","Cutie Pie","Bhai","Sameer ji"], a:1 },
+  { q:"Who has the lifetime subscription to call me 'pagal'?", opts:["Anyone","Her best friend","Only her","My mom"], a:2 },
+  { q:"What did she send as my birthday gift (July 31)?", opts:["A song","A letter","Her eyes photo 👉👈","A video"], a:2 },
+  { q:"Where was our first date held?", opts:["A café in Dhaka","Google Maps — Hallerbos forest, Belgium","Chennai beach","A cinema hall"], a:1 },
+  { q:"What did the black-and-white cats image spell?", opts:["MEOW","I LOVE YOU","HELP","SNOWY"], a:1 },
+  { q:"How far apart are we, roughly?", opts:["About 100 km","About 1,600 km","About 5,000 km","Same city"], a:1 },
+
+  { q:"What melts her heart, in her own words?", opts:["My voice notes","My laugh in a video","My jokes","My photos"], a:1 },
+  { q:"What do I promise, step by step?", opts:["A ring next month","To stand in front of her one day","A surprise visit tomorrow","To stop calling her pagal"], a:1 },
+];
+
+const TAT = [
+  { a:"Your Name 🌠", b:"Suzume 🌊", pick:"a", note:"but you cried at both and pretended not to" },
+  { a:"Mountains 🏔️", b:"Forest 🌲", pick:"b", note:"Hallerbos. Blue lines. No people. You know." },
+  { a:"Texts 💬", b:"My voice 🎤", pick:"b", note:"'Tumhari awaz sunni hai 🥲🤭' — case closed" },
+  { a:"Chai ☕", b:"Coffee 🫘", pick:"a", note:"she'd steal mine anyway" },
+  { a:"Plan everything 📋", b:"Fly by instinct 🎲", pick:"b", note:"you ask 'kya kar rhi hu pta hai?' and improvise" },
+  { a:"Early bird 🐦", b:"Night owl 🦉", pick:"b", note:"30 minutes ahead AND awake at midnight. impressive." },
+  { a:"Sweet 🍰", b:"Savoury 🍟", pick:"a", note:"dessert stomach: documented" },
+  { a:"Surprises 🎁", b:"Hints 💌", pick:"a", note:"'👉👈' IS the hint. we know." },
+  { a:"Big parties 🥳", b:"Quiet nights 🌙", pick:"b", note:"two people, one story, zero plans" },
+  { a:"Pagal 😜", b:"Cutie 🥰", pick:"b", note:"she calls me both — in one sentence, usually" }
+];
+
+const SCRATCH = [
+  { emoji:"🌟", msg:"You're the best thing I never planned." },
+  { emoji:"🫶", msg:"'Na jao, meri paas rho' — I never did." },
+  { emoji:"🍓", msg:"You're cuter than you know, and you know exactly how cute you are." },
+  { emoji:"🕯️", msg:"1,600 km apart and you're still the closest person in the room." },
+  { emoji:"🐈", msg:"These cats spell it out: I LOVE YOU." },
+  { emoji:"🏆", msg:"Congratulations: you've won my whole heart. Prize is non-refundable." }
+];
+
+const WHEEL = [
+  "Watch Your Name again, together, apart 🌠",
+  "Our Hallerbos date — Street View holding hands 🌲",
+  "Story night: I read, you judge 📖",
+  "3-hour video call with chai ☕",
+  "Teach me a Bangla phrase, I'll teach you Hindi 🗣️",
+  "Watch Suzume with synced timers 🌊",
+  "Plan our first real photo together 📸",
+  "Google Maps surprise city — pick one, we explore 🗺️",
+  "No-phone hour: just letters, live-typed 💌",
+  "Recreate our first chat, word for word 💬"
+];
+
+const PROFILE = [
+  { k:"Her name", v:"Nadiya Akther Jui · Niya · Jui" },
+  { k:"Where her heart lives", v:"Bangladesh 🇧🇩 — 30 minutes ahead of me" },
+  { k:"Her favourite colours", v:"Black & maroon 🖤🍷 (I wear blue for us 💙)" },
+  { k:"Her superpower", v:"Making my heartbeat faster with three words" },
+  { k:"Her taste", v:"Anime · emotional stories · romance · happy endings" },
+  { k:"Her languages of love", v:"Bangla · Hindi · English · 👉👈 · pagal" },
+  { k:"Her signature moves", v:"'Ty g' 🤭 · 'Bolo na' · reverse-teasing" },
+  { k:"My favourite thing about her", v:"The way she loves — fully, fearlessly, me" }
+];
+
+const ADORE = [
+  { e:"😊", t:"Her smile", d:"The one that starts in her eyes — the same eyes she gifted me." },
+  { e:"🗣️", t:"Her voice", d:"Soft when tired, fast when excited — 'bolo na' is my favourite command." },
+  { e:"🧠", t:"Her mind", d:"Mysterious questions, sharp comebacks, 'Kya kar rhi hu pta hai tumhe?'" },
+  { e:"🫶", t:"Her kindness", d:"'Medicine li kya?' — she cares like it's a religion." },
+  { e:"😤", t:"Her stubbornness", d:"'Ruko to.' Three syllables of absolute authority." },
+  { e:"😂", t:"Her humour", d:"🤡 jokes, 'current khilaungi', reverse-teasing. World class." },
+  { e:"🌙", t:"Her 2 AM self", d:"Sleepy, honest, accidentally profound. My favourite shift." },
+  { e:"⚡", t:"Her energy", d:"Somehow makes 'free ho na?' feel like an event." },
+  { e:"💌", t:"Her texts", d:"'Ty g' · '🙃🙃' · 'hmm' (4 paragraphs of analysis, worth it)." },
+  { e:"🎬", t:"Her taste", d:"Your Name, Suzume, forests, happy endings — she curates our world." },
+  { e:"🌷", t:"Her faith", d:"'Allah ke shukr hai' — devotion looks beautiful on her." },
+  { e:"💎", t:"Her heart", d:"Rare, enormous, and mine to look after. 'Mai tumhe khona nhi chahti.'" }
+];
+
+const FLOWERS = [
+  { bloom:"🌹", name:"Rose", msg:"For the girl in black and maroon — red was already your colour before you knew it." },
+  { bloom:"🌷", name:"Tulip", msg:"For Hallerbos — where we had our first date without leaving home." },
+  { bloom:"🌻", name:"Sunflower", msg:"You're my sunflower. Your morning starts 30 minutes before mine — I rise with you." },
+  { bloom:"🌸", name:"Blossom", msg:"For every 'first' we haven't had yet — first photo, first hug, first chai. I want them all." },
+  { bloom:"💐", name:"Bouquet", msg:"This whole bouquet is one sentence: Na jao, meri paas rho. (I'm staying.)" }
+];
+
+const BUCKET = [
+  "Meet you — the real hug, the real chai, the real first photo 📸",
+  "Watch Your Name together in the same room, same silence 🌠",
+  "Walk Hallerbos for real — tulips, forest, blue line turned brown 🌲",
+  "Convince both families — with dua, patience and proof of our seriousness 🤲",
+  "Finish my degree, get the job, build the one roof ☕🏠",
+  "You teach me Bangla proverbs; I teach you Hindi film dialogues 🗣️",
+  "Take a photo where we're not typing but laughing at the same joke 📸",
+  "Watch Suzume on a real rainy day with blankets 🌧️",
+  "Say 'Inshallah' out loud together about everything 🤲",
+  "Turn this universe into a real address ♥"
+];
+
+const PLACES = [
+  { e:"🌲", b:"Hallerbos, Belgium", s:"our first date (virtual)", p1:"#7a0c1e", p2:"#0f1c3c" },
+  { e:"🏔️", b:"Morges, Switzerland", s:"the lake you chose", p1:"#1d4ed8", p2:"#312e81" },
+  { e:"🎋", b:"Yakushima, Japan", s:"forests of our films", p1:"#14532d", p2:"#1e3a8a" },
+  { e:"🌳", b:"Black Forest, Germany", s:"we discussed it at 2 AM", p1:"#1a0b10", p2:"#3f3d2e" },
+  { e:"🌉", b:"Dhaka ↔ Chennai", s:"the route that matters", p1:"#7a0c1e", p2:"#1d4ed8" },
+  { e:"🏠", b:"Wherever we live", s:"[ edit our dream home ]", p1:"#4c1d95", p2:"#7a0c1e" }
+];
+
+const MOODS = [
+  { e:"🥰", m:"loved", reply:"Good — because you are. Enormously. Constantly." },
+  { e:"😌", m:"calm", reply:"Peace looks good on you. Stay there. I'll be quiet with you (for exactly 4 minutes, then I'll tease you)." },
+  { e:"😔", m:"sad", reply:"Come here. Open 'Open when you're sad' — I wrote it for exactly this." },
+  { e:"😤", m:"angry", reply:"Deep breath. You're allowed. Nothing in this galaxy is big enough to hold a grudge against you." },
+  { e:"🥱", m:"tired", reply:"Then rest, my love. Your morning starts in 30 minutes — I'll guard the dark until then." },
+  { e:"🤩", m:"excited", reply:"Tell me everything. Twice. I love the version of you that's buzzing." }
+];
+
+const MOOD_BONUS = { loved:"Also: I love you back. Immediately and forever.", calm:"Also: your calm is my favourite weather.", sad:"Also: bad days end. I don't. I'm here.", angry:"Also: even angry, you're my favourite person.", tired:"Also: sleep — I'll save your place in the world.", excited:"Also: your excitement is my favourite notification." };
+
+/* ---------------- WORDS OF US — real quotes from our chats ---------------- */
+const QUOTES = [
+  { w:"her", t:"Na jao. Meri paas rho.", ctx:"the night I was overthinking" },
+  { w:"her", t:"I wanna talk with u. I said I want u. I want you.", ctx:"four messages, one vow" },
+  { w:"her", t:"Tumhari awaz sunni hai 🥲🤭 … Bolo na", ctx:"July 14 — first voice" },
+  { w:"him", t:"Main aapse bahut pyaar karta hoon.", ctx:"July 22 — the words came out" },
+  { w:"her", t:"Ye rakhlo abh baad mai bhejungi pic 👉👈", ctx:"my birthday gift — her eyes" },
+  { w:"him", t:"Bas apne paas sambhal ke rakhunga. Aur mujhe aapki natural smile filter se bhi zyada acchi lagti hai.", ctx:"the night of the eyes gift" },
+  { w:"her", t:"Tum ho, ye sab chdo.", ctx:"our forest date — you chose me over mountains" },
+  { w:"her", t:"Mujhe le chlo apne pas.", ctx:"Hallerbos, Belgium — via Google Maps" },
+  { w:"her", t:"Laga ki ham waha hi hai.", ctx:"after the imaginary date" },
+  { w:"him", t:"Sirf aapke paas lifetime subscription hai mujhe pagal bulane ka.", ctx:"the pagal subscription deal" },
+  { w:"her", t:"To sirf mai hi bula sakti hu pagal?", ctx:"she accepted immediately" },
+  { w:"her", t:"Tum itna cute kyu hooooo. Tum to ho hi itna cute isme meri kya galti hai.", ctx:"daily maintenance question" },
+  { w:"her", t:"Mashallah. Meri nazar na lag jaye.", ctx:"protecting me from her own compliments" },
+  { w:"him", t:"No idea, ask my mom.", ctx:"the official answer to 'why are you so cute'" },
+  { w:"her", t:"Pyaar to nahi ho gaya?", ctx:"July 13 — asking for a friend" },
+  { w:"her", t:"Ami tumar paglami pchondo kori.", ctx:"Bangla for 'I like your madness'" },
+  { w:"her", t:"Lag rha hai tum pas ho 🫠🫠", ctx:"even from 1,600 km away" },
+  { w:"him", t:"Main yahin hoon ji, main kahin nahi jaunga.", ctx:"my promise, kept daily" },
+  { w:"her", t:"Tune mujhe pagal bana diya hai.", ctx:"after the kiss message 😭" },
+  { w:"her", t:"I'm so sad now i want a kiss.", ctx:"she blamed me for the chaos" },
+  { w:"her", t:"Are we friends? … Best friend ki tarha.", ctx:"July 2 — the question that wasn't about friendship" },
+  { w:"him", t:"Full photo tabhi jab aapka mann ho. Main wait kar lunga.", ctx:"patience, but make it romance" },
+  { w:"her", t:"Tum kabhi bhi mere liye wait mat karna ki hamara future mai kuch ho sakta hai.", ctx:"selfless to a fault" },
+  { w:"her", t:"🤡 Ye ban rhi hu tumhare liye. To bhi tumko lagta hai tumse baat nhi karna chahti mai loooooool.", ctx:"the clown speech — iconic" },
+  { w:"her", t:"Kya kar rhi hu pta hai tumhe?", ctx:"the mystery question that starts everything" },
+  { w:"him", t:"Only you for ji.", ctx:"answering 'are you only crazy for me?'" },
+
+  { w:"her", t:"Koi jangal mai jaha pas mai koi nadi ho aur chota sa ek ghar ho… ese jina chahti hu", ctx:"the dream — a forest, a river, a small house" },
+  { w:"her", t:"Ek bar haske ek video do na g plz — tumhara hasi dekhke meri dil melt ho jati hai", ctx:"send me a video of you laughing" },
+  { w:"her", t:"Kya kru mai meri pagal ko itna pyar jo karti hu. Sabhkuch hi acchi lagti hai tumhara", ctx:"she calls me pagal too — apparently" },
+  { w:"her", t:"Mai jabh emotionless ho jaungi tabh kabhi mai pehle jesi nhi ho paungi. Baat yaad rakhna", ctx:"a warning i keep near" },
+  { w:"her", t:"Abh ruk jao meri jaan pagal khud bhi ho rhe ho mujhe bhi bana rhe ho", ctx:"the madness, spreading both ways" },
+  { w:"her", t:"Duwa karti hu tumhara e saal bohot khushi se guzara ho", ctx:"July 31 — her dua for my year" },
+  { w:"her", t:"Tumhara care, love, respect, tum sabh mujhe pasand hai isliye boli thi", ctx:"her answer to 'why me'" },
+  { w:"him", t:"i want you more than god. so god took you from me. so i went back to god.", ctx:"when she asked what I really meant" },
+  { w:"him", t:"Meri favourite love story woh hai jisme main aur tum hain", ctx:"and we're still writing the next chapter" },
+  { w:"him", t:"“Pagal”, “Take care ji”, “Khaana kha liya?” aur “Na jao...” ka matlab hota hai.", ctx:"the truest story I ever wrote for her" },
+  { w:"him", t:"Bas mujhe meri woh pagal si Niya chahiye jo mujhe 'Sam' bolke pareshan karti hai…", ctx:"exactly who I want back" },
+  { w:"him", t:"Main wahi hoon jo tumse bina reason bhi baat karna chahta hai, aur tumhari ek chhoti si 'umm' pe bhi pighal jata hai", ctx:"after 'tum koun ho' — never ask that again" },
+  { w:"him", t:"Step by step ji ek din sach mein tumhare saamne khada hounga", ctx:"no impossible promises — only effort" },
+];
+
+/* ---------------- WHO SAID IT? — guessing game ---------------- */
+const WHO_SAID = [
+  { t:"Na jao. Meri paas rho.", a:"her", ctx:"she wanted me to stay. I never left." },
+  { t:"Sirf aapke paas lifetime subscription hai mujhe pagal bulane ka.", a:"him", ctx:"the greatest contract ever signed." },
+  { t:"Tum itna cute kyu hooooo.", a:"her", ctx:"asked daily. answered never." },
+  { t:"Main aapse bahut pyaar karta hoon.", a:"him", ctx:"July 22. I said it. I'd say it again." },
+  { t:"To sirf mai hi bula sakti hu pagal?", a:"her", ctx:"auditing the subscription terms." },
+  { t:"No idea, ask my mom.", a:"him", ctx:"deflection via mother." },
+  { t:"I'm so sad now i want a kiss.", a:"her", ctx:"and then blamed me for everything." },
+  { t:"Full photo tabhi jab aapka mann ho. Main wait kar lunga.", a:"him", ctx:"patience as a love language." },
+  { t:"Ami tumar paglami pchondo kori.", a:"her", ctx:"Bangla — 'I like your madness'." },
+  { t:"Only you for ji.", a:"him", ctx:"answering the only question that matters." },
+  { t:"Pyaar to nahi ho gaya?", a:"her", ctx:"asking for a friend. obviously." },
+  { t:"Bolo na", a:"her", ctx:"two words that turn me inside out." },
+
+  { t:"My cutie tumhe kese shukriya bolu koi bhasha hi nhi hai", a:"her", ctx:"no language exists for gratitude this big." },
+  { t:"i want you more than god. so god took you from me. so i went back to god.", a:"him", ctx:"poetry, but make it theology." },
+  { t:"Kya kru mai meri pagal ko itna pyar jo karti hu", a:"her", ctx:"what can I do — I love my pagal." },
+  { t:"Step by step ji ek din sach mein tumhare saamne khada hounga", a:"him", ctx:"one day, in front of her, for real." },
+];
+
+const DOOR_LETTER = "You found the door. Of course you did — you were always going to.\n\nHere's the letter I only wanted our secret place to hold:\n\nI don't love you because of 200 days. I love you because of every day before them that led to you, and every day after them that I get to keep.\n\nSome days the border feels long. Some days the world asks questions — age, time, distance, family. And some days you say 'Na jao, meri paas rho' and all the questions go quiet.\n\nIf this universe has a centre, it's you. The stars are just decoration. The stories are just practice for telling you I love you in every form I know.\n\nKeep the password. Keep the hearts. Keep me. ('Mai tumhe khona nhi chahti' — the feeling is permanent and mutual.)\n\nYours, in every timeline —\nYour Sam, your Joe, your pagal ♥";
+
+const HIDDEN_COUNT = 7;
+/* ================================================================
+   CORE ENGINE
+   ================================================================ */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const START = new Date(CONFIG.startDate + "T00:00:00");
+const DAY200 = new Date(CONFIG.day200 + "T00:00:00");
+const pad = n => String(n).padStart(2, "0");
+
+let toastTimer;
+function toast(msg, ms = 2600) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), ms);
+}
+
+/* ---------------- NAMES ---------------- */
+$("#nameA").textContent = CONFIG.yourName;
+$("#nameB").textContent = CONFIG.herName;
+$("#signName").textContent = CONFIG.yourName + " ♥";
+$("#footNames").textContent = CONFIG.yourName + " & " + CONFIG.herName;
+$("#heroDateChip").textContent = new Date(START).toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" });
+document.title = `${CONFIG.yourShort || CONFIG.yourName} ♥ ${CONFIG.herShort || CONFIG.herName} — 200 Days`;
+
+/* ---------------- STARFIELD CANVAS ---------------- */
+const sky = $("#stars"), sctx = sky.getContext("2d");
+const DPR = Math.min(devicePixelRatio, 2);
+let lastSky = 0;
+let stars = [], W = 0, H = 0, shooters = [];
+function sizeSky() {
+  W = sky.width = innerWidth * DPR;
+  H = sky.height = innerHeight * DPR;
+  sky.style.width = innerWidth + "px";
+  sky.style.height = innerHeight + "px";
+  const count = Math.floor((innerWidth * innerHeight) / 5200);
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: (Math.random() * 1.3 + .3) * DPR,
+    p: Math.random() * Math.PI * 2,
+    s: Math.random() * .018 + .004,
+    hue: Math.random() < .16 ? (Math.random() < .5 ? 330 : 270) : 0
+  }));
+}
+sizeSky();
+addEventListener("resize", sizeSky);
+
+function drawSky(t) {
+  if (innerWidth < 760 && t - lastSky < 32) { requestAnimationFrame(drawSky); return; }
+  lastSky = t;
+  sctx.clearRect(0, 0, W, H);
+  for (const st of stars) {
+    st.p += st.s;
+    const a = .35 + Math.sin(st.p) * .45;
+    sctx.globalAlpha = Math.max(.08, a);
+    sctx.fillStyle = st.hue === 330 ? "#f0a3ae" : st.hue === 270 ? "#8ec1ff" : "#ffffff";
+    sctx.beginPath();
+    sctx.arc(st.x, st.y, st.r, 0, 7);
+    sctx.fill();
+  }
+  // occasional shooting star
+  if (Math.random() < .0022 && shooters.length < 2) {
+    shooters.push({ x: Math.random() * W * .8, y: Math.random() * H * .4, vx: 9 * DPR, vy: 3.4 * DPR, life: 1 });
+  }
+  for (let i = shooters.length - 1; i >= 0; i--) {
+    const sh = shooters[i];
+    sh.x += sh.vx; sh.y += sh.vy; sh.life -= .012;
+    if (sh.life <= 0) { shooters.splice(i, 1); continue; }
+    const g = sctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 14, sh.y - sh.vy * 14);
+    g.addColorStop(0, `rgba(255,255,255,${sh.life})`);
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    sctx.strokeStyle = g;
+    sctx.lineWidth = 1.6 * DPR;
+    sctx.beginPath();
+    sctx.moveTo(sh.x, sh.y);
+    sctx.lineTo(sh.x - sh.vx * 14, sh.y - sh.vy * 14);
+    sctx.stroke();
+  }
+  sctx.globalAlpha = 1;
+  requestAnimationFrame(drawSky);
+}
+requestAnimationFrame(drawSky);
+
+/* ---------------- INTRO + OPENING DUA ---------------- */
+const intro = $("#intro");
+const dua = $("#dua");
+document.body.classList.add("locked");
+$("#enterBtn").addEventListener("click", () => {
+  intro.classList.add("gone");
+  dua.classList.add("show");            // the 200th day begins with a dua
+  burstHearts(innerWidth / 2, innerHeight / 2, 10);
+});
+$("#duaAmeen").addEventListener("click", () => {
+  dua.classList.remove("show");
+  document.body.classList.remove("locked");
+  sessionStorage.setItem("entered", "1");
+  burstHearts(innerWidth / 2, innerHeight / 2, 22);
+  toast("Āmīn ♥ Welcome to our universe, " + CONFIG.herShort + "!");
+});
+if (sessionStorage.getItem("entered")) {
+  intro.classList.add("gone");
+  dua.classList.remove("show");
+  document.body.classList.remove("locked");
+}
+
+/* ---------------- DOCK NAV + SCROLL SPY ---------------- */
+$$("#dock a").forEach(a => a.addEventListener("click", () => {
+  const el = $("#" + a.dataset.to);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}));
+const secs = $$(".sec");
+const dockEl = $("#dock");
+function spy() {
+  const y = scrollY + innerHeight * .38;
+  let cur = secs[0];
+  for (const s of secs) if (s.offsetTop <= y) cur = s;
+  $$("#dock a").forEach(a => {
+    const on = a.dataset.to === cur.id;
+    a.classList.toggle("active", on);
+    if (on && dockEl) {
+      const target = a.offsetLeft - dockEl.clientWidth / 2 + a.offsetWidth / 2;
+      if (Math.abs(dockEl.scrollLeft - target) > 4) dockEl.scrollTo({ left: target, behavior: "smooth" });
+    }
+  });
+  $("#scrollBar").style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + "%";
+}
+addEventListener("scroll", spy, { passive: true });
+
+/* ---------------- REVEAL ON SCROLL ---------------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
+}), { threshold: .12 });
+$$(".reveal").forEach(el => io.observe(el));
+
+/* ---------------- LIVE COUNTERS ---------------- */
+function tickCounters() {
+  const now = new Date();
+  const ms = now - START;
+  const days = Math.max(0, Math.floor(ms / 864e5));
+  const hours = Math.floor(ms / 36e5) % 24;
+  const mins = Math.floor(ms / 6e4) % 60;
+  const secs = Math.floor(ms / 1e3) % 60;
+  const weeks = Math.floor(days / 7);
+
+  $("#heroDay").textContent = days;
+  $("#bigDay").textContent = days;
+  $("#ckH").textContent = pad(hours);
+  $("#ckM").textContent = pad(mins);
+  $("#ckS").textContent = pad(secs);
+  $("#ckW").textContent = weeks;
+
+  const pct = Math.min(100, Math.max(0, days / 200 * 100));
+  $("#progFill").style.width = pct + "%";
+  $("#progPct").textContent = Math.floor(pct) + "%";
+  $("#progNow").textContent = `Day ${days}`;
+
+  const cd = DAY200 - now;
+  if (cd > 0) {
+    $("#cdD").textContent = Math.floor(cd / 864e5);
+    $("#cdH").textContent = Math.floor(cd / 36e5) % 24;
+    $("#cdM").textContent = Math.floor(cd / 6e4) % 60;
+    $("#cdS").textContent = Math.floor(cd / 1e3) % 60;
+    $("#cdNote").textContent = "December 31, 2026 — our 200-day celebration";
+  } else {
+    $("#cdGrid").innerHTML = "<div style='grid-column:1/-1'><b>🎉</b><small>it's here!</small></div>";
+    $("#cdNote").textContent = "Today is the day — HAPPY 200 DAYS OF US ♥";
+    if (!sessionStorage.getItem("celebrated")) {
+      sessionStorage.setItem("celebrated", "1");
+      setTimeout(() => { fireworksOn(); $("#finalLetter").classList.add("show"); toast("🎉 HAPPY 200 DAYS OF US ♥"); }, 1200);
+    }
+  }
+}
+tickCounters();
+setInterval(tickCounters, 1000);
+
+/* ---------------- STATS GRID ---------------- */
+function renderStats() {
+  const days = Math.max(0, Math.floor((Date.now() - START) / 864e5));
+  const items = [
+    [days, "days together"],
+    [Math.floor(days / 7), "weeks of us"],
+    [days * 24, "hours of love"],
+    [LETTERS.length, "sealed letters"],
+    [REASONS.length, "reasons written"],
+    [foundHearts.length, "hearts found"]
+  ];
+  $("#statsGrid").innerHTML = items.map(([n, l]) =>
+    `<div class="stat"><b>${n}</b><small>${l}</small></div>`).join("");
+}
+
+/* ---------------- DAILY MESSAGE ---------------- */
+function dailyMessage() {
+  const dayIndex = Math.floor((Date.now() - START) / 864e5);
+  $("#dailyMsg").textContent = DAILY[((dayIndex % DAILY.length) + DAILY.length) % DAILY.length];
+}
+dailyMessage();
+/* ================================================================
+   CONTENT RENDERERS
+   ================================================================ */
+
+/* ---------------- TIMELINE ---------------- */
+$("#timeline").innerHTML = TIMELINE.map(t => `
+  <div class="tl-item reveal">
+    <div class="tl-dot"></div>
+    <div class="tl-card">
+      <span class="tl-emoji">${t.emoji}</span>
+      <div class="tl-date">${t.date}</div>
+      <div class="tl-title">${t.title}</div>
+      <div class="tl-text">${t.text}</div>
+    </div>
+  </div>`).join("");
+
+/* ---------------- WORDS OF US ---------------- */
+const QEMOJI = ["💬","🤍","🗣️","✍️","👁️","📌","🌹","🌲","🤡","💍","🥹","💫","🌙","🫠","🐾","💌","🎬","🎤"];
+const SP_HER = CONFIG.herShort || "She", SP_HIM = CONFIG.yourShort || "He";
+$("#wordsGrid").innerHTML = QUOTES.map((q, i) => `
+  <figure class="quote-card ${q.w} reveal">
+    <span class="q-emoji">${QEMOJI[i % QEMOJI.length]}</span>
+    <span class="q-mark">“</span>
+    <p class="w-text">${q.t}</p>
+    <figcaption class="q-foot">
+      <span class="q-speaker">${q.w === "her" ? SP_HER + " said" : SP_HIM + " said"}</span>
+      <span class="q-ctx">${q.ctx}</span>
+    </figcaption>
+  </figure>`).join("");
+
+/* ---------------- WHO SAID IT? GAME ---------------- */
+let wsOrder = [], wsIdx = 0, wsScore = 0, wsLocked = false;
+function wsFresh() {
+  wsOrder = WHO_SAID.map((_, i) => i).sort(() => Math.random() - .5);
+  wsIdx = 0; wsScore = 0;
+  $$(".ws-btn").forEach(b => { b.disabled = false; b.classList.remove("correct", "wrong"); });
+  wsRender();
+}
+function wsRender() {
+  wsLocked = false;
+  $("#wsRound").textContent = Math.min(wsIdx + 1, WHO_SAID.length);
+  $("#wsTotal").textContent = WHO_SAID.length;
+  $("#wsScore").textContent = wsScore;
+  $("#wsNext").hidden = true;
+  $("#wsVerdict").textContent = "";
+  $$(".ws-btn").forEach(b => { b.disabled = false; b.classList.remove("correct", "wrong"); });
+  if (wsIdx >= WHO_SAID.length) {
+    const perfect = wsScore === WHO_SAID.length;
+    $("#wsQuote").textContent = perfect
+      ? "Perfect. You know us better than we know ourselves. 🏆"
+      : wsScore >= 8 ? "Very impressive — you speak our language. 💙🍷"
+      : "Hmm… come back after re-reading our chats 😌";
+    $$(".ws-btn").forEach(b => b.disabled = true);
+    $("#wsVerdict").innerHTML = `Final score: <b>${wsScore} / ${WHO_SAID.length}</b>`;
+    $("#wsNext").hidden = false;
+    $("#wsNext").textContent = "Play again ↻";
+    return;
+  }
+  $("#wsQuote").textContent = "“" + WHO_SAID[wsOrder[wsIdx]].t + "”";
+}
+$$(".ws-btn").forEach(btn => btn.addEventListener("click", () => {
+  if (wsLocked || wsIdx >= WHO_SAID.length) return;
+  wsLocked = true;
+  const q = WHO_SAID[wsOrder[wsIdx]];
+  const picked = btn.dataset.w;
+  const right = picked === q.a;
+  if (right) { wsScore++; btn.classList.add("correct"); }
+  else {
+    btn.classList.add("wrong");
+    $$(".ws-btn").find(b => b.dataset.w === q.a).classList.add("correct");
+  }
+  $("#wsScore").textContent = wsScore;
+  $("#wsVerdict").innerHTML = (right ? "✓ Correct! " : `✗ It was <b>${q.a === "her" ? SP_HER : SP_HIM}</b>. `) + q.ctx;
+  $$(".ws-btn").forEach(b => b.disabled = true);
+  $("#wsNext").hidden = false;
+  $("#wsNext").textContent = wsIdx + 1 >= WHO_SAID.length ? "See result ♥" : "Next ♥";
+}));
+$("#wsNext").addEventListener("click", () => {
+  if (wsIdx >= WHO_SAID.length) { wsFresh(); return; }
+  wsIdx++;
+  wsRender();
+});
+wsFresh();
+
+/* ---------------- LETTERS ---------------- */
+$("#envelopeGrid").innerHTML = LETTERS.map(l => `
+  <button class="envelope reveal" data-id="${l.id}">
+    <div class="env-emoji">${l.emoji}</div>
+    <div class="env-title">${l.title}</div>
+    <div class="env-sub">${l.sub}</div>
+    <div class="env-seal">♥</div>
+  </button>`).join("");
+
+const letterModal = $("#letterModal");
+$$("#envelopeGrid .envelope").forEach(env => env.addEventListener("click", () => {
+  const l = LETTERS.find(x => x.id === env.dataset.id);
+  $("#lmEmoji").textContent = l.emoji;
+  $("#lmTitle").textContent = l.title;
+  $("#lmBody").textContent = l.body;
+  letterModal.classList.add("open");
+  env.classList.add("opened");
+}));
+
+/* ---------------- MODAL CLOSE ---------------- */
+$$(".modal").forEach(m => {
+  m.addEventListener("click", e => {
+    if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("open");
+  });
+});
+addEventListener("keydown", e => { if (e.key === "Escape") $$(".modal").forEach(m => m.classList.remove("open")); });
+
+/* ---------------- 200 REASONS JAR ---------------- */
+let revealed = JSON.parse(localStorage.getItem("rr200") || "[]");
+function saveReasons() { localStorage.setItem("rr200", JSON.stringify(revealed)); }
+function renderJar() {
+  $("#jarCount").textContent = revealed.length + " / 200";
+  $("#jarNotes").innerHTML = revealed.slice(-26).map((_, i) =>
+    `<i class="jar-note" style="--r:${(i * 37 % 40) - 20}deg"></i>`).join("");
+}
+function showReason(n) {
+  $("#reasonCard").innerHTML = `<p><span class="r-num">REASON #${n + 1} OF 200</span>${REASONS[n]}</p>`;
+}
+function pullReason() {
+  let n;
+  if (revealed.length >= REASONS.length) {
+    n = Math.floor(Math.random() * REASONS.length);
+    showReason(n);
+    toast("You've found all 200! Reading them again… ♥");
+    return;
+  }
+  do { n = Math.floor(Math.random() * REASONS.length); } while (revealed.includes(n));
+  revealed.push(n);
+  saveReasons(); renderJar(); showReason(n);
+  renderReasonList(); renderStats();
+  if (revealed.length === 50) toast("50 reasons found! The jar is filling up…");
+  if (revealed.length === 100) toast("Halfway! 100 reasons, 100 days of proof.");
+  if (revealed.length === REASONS.length) toast("🎉 All 200 reasons found. Because there were always 200.");
+}
+function renderReasonList() {
+  const ul = $("#reasonList");
+  ul.classList.add("show");
+  ul.innerHTML = revealed.sort((a, b) => a - b).map(n =>
+    `<li><b>${n + 1}.</b>${REASONS[n]}</li>`).join("");
+}
+$("#pullReason").addEventListener("click", pullReason);
+$("#jar").addEventListener("click", pullReason);
+$("#revealAll").addEventListener("click", () => {
+  revealed = REASONS.map((_, i) => i);
+  saveReasons(); renderJar(); renderReasonList(); renderStats();
+  showReason(Math.floor(Math.random() * REASONS.length));
+  toast("The whole jar is yours — all 200 reasons ♥");
+});
+if (revealed.length) { renderJar(); renderReasonList(); if (revealed.length) showReason(revealed[revealed.length - 1]); }
+/* ================================================================
+   GAMES
+   ================================================================ */
+$$("#gameTabs .tab").forEach(tab => tab.addEventListener("click", () => {
+  $$("#gameTabs .tab").forEach(t => t.classList.remove("active"));
+  $$(".game-panel").forEach(p => p.classList.remove("active"));
+  tab.classList.add("active");
+  $("#g-" + tab.dataset.g).classList.add("active");
+  if (tab.dataset.g === "wheel") drawWheel();
+}));
+
+/* ---------------- QUIZ ---------------- */
+let qIdx = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const box = $("#quizBox");
+  if (qIdx >= QUIZ.length) {
+    const pct = Math.round(qScore / QUIZ.length * 100);
+    const line = pct === 100 ? "Perfect! You know me better than I know myself. 🏆"
+      : pct >= 70 ? "Very impressive — you've been paying attention. 💕"
+      : pct >= 40 ? "Not bad… but we need more date nights to study. 📖"
+      : "Hmm. Consider this a sign we should talk more. 😌 (Play again?)";
+    box.innerHTML = `<div class="q-result">
+      <p class="muted">YOUR SCORE</p>
+      <div class="q-score">${pct}%</div>
+      <p>${line}</p>
+      <br><button class="btn-glow" id="quizAgain">Play again ♥</button></div>`;
+    $("#quizAgain").addEventListener("click", () => { qIdx = 0; qScore = 0; renderQuiz(); });
+    return;
+  }
+  const q = QUIZ[qIdx];
+  box.innerHTML = `
+    <div class="q-progress"><i style="width:${qIdx / QUIZ.length * 100}%"></i></div>
+    <p class="muted" style="text-align:center">Question ${qIdx + 1} of ${QUIZ.length}</p>
+    <p class="q-text">${q.q}</p>
+    <div class="q-opts">${q.opts.map((o, i) => `<button class="q-opt" data-i="${i}">${o}</button>`).join("")}</div>`;
+  $$(".q-opt", box).forEach(btn => btn.addEventListener("click", () => {
+    if (qAnswered) return;
+    qAnswered = true;
+    const i = +btn.dataset.i;
+    btn.classList.add(i === q.a ? "correct" : "wrong");
+    if (i !== q.a) $$(".q-opt", box)[q.a].classList.add("correct");
+    if (i === q.a) qScore++;
+    setTimeout(() => { qAnswered = false; qIdx++; renderQuiz(); }, 1150);
+  }));
+}
+renderQuiz();
+
+/* ---------------- THIS OR THAT ---------------- */
+$("#tatBox").innerHTML = TAT.map((t, i) => `
+  <div class="tat-row">
+    <button class="tat-side" data-i="${i}" data-s="a">${t.a}</button>
+    <span class="tat-vs">or</span>
+    <button class="tat-side" data-i="${i}" data-s="b">${t.b}</button>
+  </div>
+  <p class="tat-note" id="tatNote${i}"></p>`).join("");
+$$("#tatBox .tat-side").forEach(btn => btn.addEventListener("click", () => {
+  const i = +btn.dataset.i, t = TAT[i];
+  const row = btn.closest(".tat-row");
+  $$(".tat-side", row).forEach(x => x.classList.remove("picked"));
+  btn.classList.add("picked");
+  const mine = btn.dataset.s;
+  const her = t.pick;
+  $("#tatNote" + i).innerHTML = mine === her
+    ? `You match her! She picks <b>${t.a}</b> — ${t.note} 💞`
+    : `Interesting… she actually picks <b>${her === "a" ? t.a : t.b}</b> — ${t.note} 🤭`;
+}));
+
+/* ---------------- SCRATCH CARDS ---------------- */
+$("#scratchRow").innerHTML = SCRATCH.map((s, i) => `
+  <div class="scratch-card" id="sc${i}">
+    <div class="scratch-msg"><span>${s.emoji}</span><b>${s.msg}</b></div>
+    <canvas class="scratch-canvas" data-i="${i}"></canvas>
+  </div>`).join("");
+$$(".scratch-canvas").forEach(cv => {
+  const i = +cv.dataset.i;
+  const card = $("#sc" + i);
+  const draw = () => {
+    cv.width = card.clientWidth; cv.height = card.clientHeight;
+    const c = cv.getContext("2d");
+    const g = c.createLinearGradient(0, 0, cv.width, cv.height);
+    g.addColorStop(0, "#4338ca"); g.addColorStop(.5, "#2563eb"); g.addColorStop(1, "#be185d");
+    c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height);
+    c.fillStyle = "rgba(255,255,255,.85)";
+    c.font = "600 15px system-ui"; c.textAlign = "center";
+    c.fillText("SCRATCH ME ♥", cv.width / 2, cv.height / 2 + 5);
+  };
+  requestAnimationFrame(draw);
+  let down = false, total = 0, checked = false;
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return [p.clientX - r.left, p.clientY - r.top];
+  };
+  const scratch = e => {
+    if (!down || checked) return;
+    const [x, y] = pos(e);
+    const c = cv.getContext("2d");
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath(); c.arc(x, y, 24, 0, 7); c.fill();
+    if (++total % 14 === 0) checkDone();
+    e.preventDefault();
+  };
+  function checkDone() {
+    const c = cv.getContext("2d");
+    const d = c.getImageData(0, 0, cv.width, cv.height).data;
+    let clear = 0;
+    for (let i = 3; i < d.length; i += 40) if (d[i] < 40) clear++;
+    if (clear / (d.length / 40) > .52) {
+      checked = true;
+      card.classList.add("scratch-done");
+      burstHearts(card.getBoundingClientRect().left + card.offsetWidth / 2, card.getBoundingClientRect().top, 6);
+    }
+  }
+  cv.addEventListener("mousedown", e => { down = true; scratch(e); });
+  cv.addEventListener("mousemove", scratch);
+  addEventListener("mouseup", () => down = false);
+  cv.addEventListener("touchstart", e => { down = true; scratch(e); }, { passive: false });
+  cv.addEventListener("touchmove", scratch, { passive: false });
+  addEventListener("touchend", () => down = false);
+  addEventListener("resize", () => { if (!checked) draw(); });
+});
+
+/* ---------------- MEMORY MATCH ---------------- */
+const MEM_EMOJI = ["🌹","🌙","⭐","🦋","🍰","🎧","🔥","🐈"];
+let memState = { first: null, lock: false, moves: 0, done: 0 };
+function renderMemory() {
+  const deck = [...MEM_EMOJI, ...MEM_EMOJI].sort(() => Math.random() - .5);
+  $("#memGrid").innerHTML = deck.map((e, i) => `
+    <div class="mem-card" data-e="${e}" data-i="${i}">
+      <div class="mem-inner">
+        <div class="mem-face mem-back">?</div>
+        <div class="mem-face mem-front">${e}</div>
+      </div>
+    </div>`).join("");
+  memState = { first: null, lock: false, moves: 0, done: 0 };
+  $("#memMoves").textContent = "0 moves";
+  $$("#memGrid .mem-card").forEach(c => c.addEventListener("click", () => {
+    if (memState.lock || c.classList.contains("flip") || c.classList.contains("done")) return;
+    c.classList.add("flip");
+    if (!memState.first) { memState.first = c; return; }
+    memState.moves++;
+    $("#memMoves").textContent = memState.moves + " moves";
+    if (memState.first.dataset.e === c.dataset.e) {
+      memState.first.classList.add("done"); c.classList.add("done");
+      memState.first = null;
+      if (++memState.done === MEM_EMOJI.length) {
+        toast(`🎉 Matched all pairs in ${memState.moves} moves!`);
+        burstHearts(innerWidth / 2, innerHeight / 2, 16);
+      }
+    } else {
+      memState.lock = true;
+      const f = memState.first;
+      setTimeout(() => { f.classList.remove("flip"); c.classList.remove("flip"); memState.first = null; memState.lock = false; }, 750);
+    }
+  }));
+}
+renderMemory();
+$("#memReset").addEventListener("click", renderMemory);
+
+/* ---------------- DATE WHEEL ---------------- */
+let wheelAngle = 0, spinning = false;
+function drawWheel() {
+  const cv = $("#wheelCanvas"), c = cv.getContext("2d");
+  const R = cv.width / 2, n = WHEEL.length, seg = Math.PI * 2 / n;
+  c.clearRect(0, 0, cv.width, cv.height);
+  c.save();
+  c.translate(R, R);
+  const colors = ["#be185d", "#2563eb", "#0e7490", "#b45309", "#9d174d", "#4338ca", "#0f766e", "#a21caf", "#92400e", "#1d4ed8"];
+  for (let i = 0; i < n; i++) {
+    const a0 = i * seg, a1 = a0 + seg;
+    c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R - 4, a0, a1); c.closePath();
+    c.fillStyle = colors[i % colors.length]; c.fill();
+    c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 2; c.stroke();
+    c.save();
+    c.rotate(a0 + seg / 2);
+    c.fillStyle = "#fff"; c.font = "600 12px system-ui"; c.textAlign = "right";
+    const label = WHEEL[i].length > 22 ? WHEEL[i].slice(0, 20) + "…" : WHEEL[i];
+    c.fillText(label, R - 16, 4);
+    c.restore();
+  }
+  c.beginPath(); c.arc(0, 0, 26, 0, 7);
+  c.fillStyle = "#0d0710"; c.fill();
+  c.strokeStyle = "#cfe4ff"; c.lineWidth = 3; c.stroke();
+  c.fillStyle = "#e1435a"; c.font = "16px serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillText("♥", 0, 1);
+  c.restore();
+}
+drawWheel();
+$("#spinBtn").addEventListener("click", () => {
+  if (spinning) return;
+  spinning = true;
+  const n = WHEEL.length;
+  const target = Math.floor(Math.random() * n);
+  const seg = 360 / n;
+  const targetAngle = 360 * 5 + (360 - (target * seg + seg / 2));
+  const start = wheelAngle, delta = targetAngle - wheelAngle;
+  const dur = 4200, t0 = performance.now();
+  $("#wheelResult").textContent = "Spinning…";
+  (function anim(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    const ease = 1 - Math.pow(1 - p, 4);
+    wheelAngle = start + delta * ease;
+    $("#wheelCanvas").style.transform = `rotate(${wheelAngle}deg)`;
+    if (p < 1) requestAnimationFrame(anim);
+    else {
+      spinning = false;
+      $("#wheelResult").textContent = "🎡 " + WHEEL[target];
+      toast("The universe has decided: " + WHEEL[target]);
+      burstHearts(innerWidth / 2, innerHeight / 2, 8);
+    }
+  })(performance.now());
+});
+
+/* ---------------- TIC-TAC-TOE ---------------- */
+let ttt = ["", "", "", "", "", "", "", "", ""], tttTurn = "x", tttOver = false;
+let tttScore = { x: 0, o: 0 };
+const TTT_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function renderTTT() {
+  $("#tttBoard").innerHTML = ttt.map((v, i) =>
+    `<button class="ttt-cell ${v}" data-i="${i}">${v === "x" ? "♥" : v === "o" ? "♡" : ""}</button>`).join("");
+  $$("#tttBoard .ttt-cell").forEach(c => c.addEventListener("click", () => {
+    const i = +c.dataset.i;
+    if (ttt[i] || tttOver) return;
+    ttt[i] = tttTurn;
+    const win = TTT_WINS.find(w => w.every(j => ttt[j] === tttTurn));
+    if (win) {
+      tttOver = true;
+      tttScore[tttTurn]++;
+      renderTTT();
+      win.forEach(j => $$("#tttBoard .ttt-cell")[j].classList.add("win"));
+      $("#tttScore").textContent = `You ♥ ${tttScore.x} — ${tttScore.o} ♡ Her`;
+      toast(tttTurn === "x" ? "You win! 🎉" : "She wins! (she always does 😌)");
+      burstHearts(innerWidth / 2, innerHeight / 2, 12);
+      return;
+    }
+    if (!ttt.includes("")) { tttOver = true; toast("A draw — like two magnets that never apart 💞"); renderTTT(); return; }
+    tttTurn = tttTurn === "x" ? "o" : "x";
+    renderTTT();
+  }));
+}
+renderTTT();
+$("#tttReset").addEventListener("click", () => { ttt = ["","","","","","","","",""]; tttTurn = "x"; tttOver = false; renderTTT(); });
+
+/* ---------------- LOVE CALCULATOR ---------------- */
+$("#calcBtn").addEventListener("click", () => {
+  const a = $("#calcA").value.trim() || CONFIG.yourName;
+  const b = $("#calcB").value.trim() || CONFIG.herName;
+  const box = $("#calcResult");
+  box.innerHTML = `<div class="calc-pct">0%</div><p class="calc-note">analysing two hearts…</p>`;
+  let p = 0;
+  const iv = setInterval(() => {
+    p += 3 + Math.floor(Math.random() * 5);
+    if (p >= 100) {
+      p = 100; clearInterval(iv);
+      box.innerHTML = `<div class="calc-pct">100%</div><p class="calc-note">${a} ♥ ${b} — a perfect match. The calculator didn't even hesitate. Obviously.</p>`;
+      burstHearts(innerWidth / 2, innerHeight / 2, 20);
+      toast("100%. The universe confirms it ♥");
+    } else {
+      $(".calc-pct", box).textContent = p + "%";
+    }
+  }, 40);
+});
+/* ================================================================
+   HER GARDEN
+   ================================================================ */
+$("#profileCard").innerHTML = PROFILE.map(p =>
+  `<div class="prof-item"><small>${p.k}</small><b>${p.v}</b></div>`).join("");
+
+$("#bouquet").innerHTML = FLOWERS.map((f, i) => `
+  <button class="flower" data-i="${i}">
+    <span class="bloom">${f.bloom}</span>
+    <span class="stem"></span><span class="leaf"></span>
+    <span class="flower-name">${f.name}</span>
+  </button>`).join("") + `<div class="flower-msg" id="flowerMsg" style="width:100%">Tap a flower — every one of them says something 💐</div>`;
+$$("#bouquet .flower").forEach(fl => fl.addEventListener("click", () => {
+  const f = FLOWERS[+fl.dataset.i];
+  $("#flowerMsg").textContent = f.msg;
+  const r = fl.getBoundingClientRect();
+  burstHearts(r.left + r.width / 2, r.top, 5);
+}));
+
+$("#adoreGrid").innerHTML = ADORE.map(a => `
+  <div class="adore reveal"><span>${a.e}</span><b>${a.t}</b><p>${a.d}</p></div>`).join("");
+
+/* ================================================================
+   OUR FUTURE
+   ================================================================ */
+let bucketDone = JSON.parse(localStorage.getItem("bucket200") || "[]");
+function renderBucket() {
+  $("#bucketList").innerHTML = BUCKET.map((b, i) =>
+    `<li data-i="${i}" class="${bucketDone.includes(i) ? "done" : ""}">
+      <span class="tick">✓</span><span class="txt">${b}</span></li>`).join("");
+  $$("#bucketList li").forEach(li => li.addEventListener("click", () => {
+    const i = +li.dataset.i;
+    const at = bucketDone.indexOf(i);
+    if (at > -1) { bucketDone.splice(at, 1); li.classList.remove("done"); }
+    else { bucketDone.push(i); li.classList.add("done"); toast("Added to our forever list ♥"); }
+    localStorage.setItem("bucket200", JSON.stringify(bucketDone));
+  }));
+}
+renderBucket();
+
+$("#placesGrid").innerHTML = PLACES.map(p => `
+  <div class="place" style="--p1:${p.p1};--p2:${p.p2}"><span class="emoji">${p.e}</span><b>${p.b}</b><small>${p.s}</small></div>`).join("");
+
+let wishes = JSON.parse(localStorage.getItem("wishes200") || "[]");
+function renderWishes() {
+  $("#wishSky").innerHTML = wishes.length
+    ? wishes.map(w => `<span class="wish-star">⭐ ${w}</span>`).join("")
+    : `<span class="muted">Your sky is empty — make the first wish.</span>`;
+}
+renderWishes();
+$("#wishBtn").addEventListener("click", () => {
+  const v = $("#wishInput").value.trim();
+  if (!v) { toast("A wish needs words ✨"); return; }
+  wishes.push(v);
+  localStorage.setItem("wishes200", JSON.stringify(wishes));
+  $("#wishInput").value = "";
+  renderWishes();
+  toast("Wish released to the sky ✨");
+  burstHearts(innerWidth / 2, innerHeight / 2, 8);
+});
+
+const capsule = JSON.parse(localStorage.getItem("capsule200") || "null");
+function renderCapsule() {
+  const st = $("#capsuleStatus");
+  if (!capsule) { st.innerHTML = `<span class="locked-ic">📭</span>Nothing sealed yet — write something worth waiting for.`; return; }
+  const unlock = new Date(capsule.date + "T00:00:00");
+  if (Date.now() >= unlock.getTime()) {
+    st.innerHTML = `<span class="locked-ic">🔓</span><b>It's time.</b><br><br>${capsule.text.replace(/</g, "&lt;")}`;
+  } else {
+    const d = Math.ceil((unlock - Date.now()) / 864e5);
+    st.innerHTML = `<span class="locked-ic">🔒</span>Sealed until <b>${new Date(capsule.date).toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" })}</b> — ${d} day${d > 1 ? "s" : ""} to go. Patience, my love.`;
+  }
+}
+renderCapsule();
+$("#capsuleSave").addEventListener("click", () => {
+  const text = $("#capsuleText").value.trim();
+  const date = $("#capsuleDate").value;
+  if (!text || !date) { toast("Write the letter AND pick an unlock date 💌"); return; }
+  localStorage.setItem("capsule200", JSON.stringify({ text, date }));
+  $("#capsuleText").value = "";
+  toast("Capsule sealed. Future us will be grateful 🔮");
+  renderCapsule();
+});
+
+/* ================================================================
+   SECRETS — hidden hearts, door, easter eggs
+   ================================================================ */
+let foundHearts = JSON.parse(localStorage.getItem("hearts200") || "[]");
+function renderHearts() {
+  $("#hhCount").textContent = foundHearts.length;
+  $("#hhDots").innerHTML = Array.from({ length: HIDDEN_COUNT }, (_, i) =>
+    `<span class="hh-dot ${foundHearts.includes(i + 1) ? "on" : ""}">♥</span>`).join("");
+  $$(".hheart").forEach(h => {
+    const n = +h.dataset.h;
+    if (foundHearts.includes(n)) h.classList.add("found");
+    h.onclick = e => {
+      e.preventDefault(); e.stopPropagation();
+      if (foundHearts.includes(n)) { toast("Already found this one ♥"); return; }
+      foundHearts.push(n);
+      localStorage.setItem("hearts200", JSON.stringify(foundHearts));
+      h.classList.add("found");
+      renderHearts(); renderStats();
+      const r = h.getBoundingClientRect();
+      burstHearts(r.left, r.top, 8);
+      toast(`💗 Heart ${foundHearts.length} of ${HIDDEN_COUNT} found!`);
+      if (foundHearts.length === HIDDEN_COUNT) {
+        setTimeout(() => {
+          toast("🎉 All seven hearts found! The universe is yours. Scroll to Secrets →", 4200);
+          burstHearts(innerWidth / 2, innerHeight / 2, 24);
+        }, 900);
+      }
+    };
+  });
+}
+renderHearts();
+
+$("#doorBtn").addEventListener("click", () => {
+  const v = $("#doorPass").value;
+  if (v === CONFIG.doorPassword) {
+    $("#doorContent").innerHTML = DOOR_LETTER.replace(/\n\n/g, "</p><p>").replace(/^/, "<p>").replace(/$/, "</p>") +
+      `<span class="dc-sign">— ${CONFIG.yourName} ♥</span>`;
+    $("#doorContent").classList.add("show");
+    toast("🔓 The door is open. Only you knew.");
+    burstHearts(innerWidth / 2, innerHeight / 2, 16);
+    $("#doorPass").value = "";
+  } else if (!v) {
+    toast("The door needs a whisper 🔐");
+  } else {
+    $("#doorPass").value = "";
+    toast("The door stays shut… but the hint is right there 😌");
+    $("#doorPass").placeholder = "Hint: DDMMYYYY of our first day…";
+  }
+});
+$("#doorPass").addEventListener("keydown", e => { if (e.key === "Enter") $("#doorBtn").click(); });
+
+/* Konami code */
+const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+let kIdx = 0;
+addEventListener("keydown", e => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  kIdx = (k === KONAMI[kIdx]) ? kIdx + 1 : (k === KONAMI[0] ? 1 : 0);
+  if (kIdx === KONAMI.length) {
+    kIdx = 0;
+    toast("✨ The sky remembers: ↑↑↓↓←→←→BA — you're a legend ♥", 4000);
+    burstHearts(innerWidth / 2, innerHeight / 2, 30);
+    fireworksOn();
+  }
+});
+
+/* Title clicks x5 */
+let titleClicks = 0;
+$("#nameA").parentElement.addEventListener("click", () => {
+  titleClicks++;
+  if (titleClicks === 5) {
+    titleClicks = 0;
+    toast("🌟 You clicked our names five times. That's the secret handshake. ♥", 3800);
+    burstHearts(innerWidth / 2, innerHeight / 2, 20);
+  }
+});
+
+/* Console love letter */
+console.log("%c♥ Our Little Universe ♥", "color:#e1435a;font-size:22px;font-family:Georgia");
+console.log("%cIf you're reading this, you're curious — I like that about you.\nThe secret? There is no secret. I just love you. — " + CONFIG.yourName, "color:#5ea3ff;font-size:13px;font-family:Georgia;font-style:italic");
+
+/* ================================================================
+   FINALE + FIREWORKS
+   ================================================================ */
+const fw = $("#fireworks"), fctx = fw.getContext("2d");
+let fwParts = [], fwRunning = false;
+function sizeFW() { fw.width = fw.offsetWidth; fw.height = fw.offsetHeight; }
+function fwSpawn() {
+  const x = Math.random() * fw.width, y = Math.random() * fw.height * .55;
+  const hue = [350, 210, 205, 340][Math.floor(Math.random() * 4)];
+  for (let i = 0; i < 46; i++) {
+    const a = Math.random() * Math.PI * 2, sp = Math.random() * 3.4 + .8;
+    fwParts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, hue });
+  }
+}
+function fwLoop() {
+  if (!fwRunning) return;
+  fctx.clearRect(0, 0, fw.width, fw.height);
+  if (Math.random() < .05) fwSpawn();
+  for (let i = fwParts.length - 1; i >= 0; i--) {
+    const p = fwParts[i];
+    p.x += p.vx; p.y += p.vy; p.vy += .045; p.life -= .011;
+    if (p.life <= 0) { fwParts.splice(i, 1); continue; }
+    fctx.globalAlpha = p.life;
+    fctx.fillStyle = `hsl(${p.hue},90%,65%)`;
+    fctx.beginPath(); fctx.arc(p.x, p.y, 2.2, 0, 7); fctx.fill();
+  }
+  fctx.globalAlpha = 1;
+  requestAnimationFrame(fwLoop);
+}
+function fireworksOn() {
+  sizeFW();
+  fw.classList.add("on");
+  if (!fwRunning) { fwRunning = true; fwLoop(); }
+  setTimeout(() => {
+    fwRunning = false;
+    fw.classList.remove("on");
+    setTimeout(() => fctx.clearRect(0, 0, fw.width, fw.height), 900);
+  }, 14000);
+}
+addEventListener("resize", () => { if (fw.classList.contains("on")) sizeFW(); });
+
+$("#finaleBtn").addEventListener("click", () => {
+  const fl = $("#finalLetter");
+  fl.classList.toggle("show");
+  if (fl.classList.contains("show")) {
+    fireworksOn();
+    fl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+});
+
+/* ================================================================
+   HUG / KISS / MOOD
+   ================================================================ */
+function burstHearts(x, y, n = 12) {
+  const sym = ["💗","💕","♥","❤️","✨","💖"];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("div");
+    el.className = "fx-heart";
+    el.textContent = sym[Math.floor(Math.random() * sym.length)];
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    el.style.setProperty("--dx", (Math.random() * 220 - 110) + "px");
+    el.style.setProperty("--dr", (Math.random() * 80 - 40) + "deg");
+    el.style.animationDelay = (Math.random() * .3) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2100);
+  }
+}
+$("#hugBtn").addEventListener("click", e => {
+  const r = e.target.getBoundingClientRect();
+  burstHearts(r.left + r.width / 2, r.top, 16);
+  toast(`🤗 Virtual hug deployed — imagine arms around you, ${CONFIG.herName}!`);
+});
+$("#kissBtn").addEventListener("click", e => {
+  const r = e.target.getBoundingClientRect();
+  for (let i = 0; i < 5; i++) {
+    const k = document.createElement("div");
+    k.className = "kiss-mark";
+    k.textContent = "💋";
+    k.style.left = (r.left + r.width / 2 + (Math.random() * 200 - 100)) + "px";
+    k.style.top = (r.top + (Math.random() * 80 - 40)) + "px";
+    k.style.animationDelay = (i * .12) + "s";
+    document.body.appendChild(k);
+    setTimeout(() => k.remove(), 2200);
+  }
+  toast("😘 Kiss sent. Delivery: your cheek.");
+});
+
+const moodModal = $("#moodModal");
+$("#moodRow").innerHTML = MOODS.map((m, i) => `<button class="mood" data-i="${i}">${m.e}</button>`).join("");
+$("#moodBtn").addEventListener("click", () => {
+  $("#moodAnswer").textContent = "";
+  moodModal.classList.add("open");
+});
+$$("#moodRow .mood").forEach(b => b.addEventListener("click", () => {
+  const m = MOODS[+b.dataset.i];
+  $("#moodAnswer").textContent = `${m.reply} — ${MOOD_BONUS[m.m]}`;
+  burstHearts(innerWidth / 2, innerHeight / 2, 6);
+}));
+
+/* ================================================================
+   INIT
+   ================================================================ */
+renderStats();
+spy();
+/* observe reveal elements created by the renderers above */
+$$(".reveal").forEach(el => io.observe(el));
+setTimeout(() => {
+  const note = $("#dailyMsg");
+  if (note) toast("🌸 " + note.textContent.slice(0, 60) + "…");
+}, 2600);
+
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67be0adbcdc2b4a',t:'MTc5NjkwMTgwOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67be0adbcdc2b4a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
